@@ -1,20 +1,19 @@
 import { z } from 'zod'
+import {
+  EMAIL_SCHEMA,
+  NAME_PATTERN,
+  NAME_PATTERN_MESSAGE,
+  PERSON_NAME_SCHEMA,
+  PHONE_SCHEMA,
+  REQUIRED_MESSAGE,
+} from '../../constants'
+import { maxLengthMessage } from '../../lib/forms'
 import type { OrderStatus, SaveState } from '../../types'
 import type { AccountSection, PasswordRule } from './types'
 
 export const PASSWORD_MIN_LENGTH = 8
 
 export const PASSWORD_MAX_LENGTH = 50
-
-export const NAME_MAX_LENGTH = 50
-
-const REQUIRED = 'This field is required.'
-
-const maxLength = (max: number) => `Use at most ${max} characters.`
-
-const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
-
-const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
 
 const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
 
@@ -31,60 +30,42 @@ export const PASSWORD_RULES: readonly PasswordRule[] = [
   { label: 'No spaces', message: 'Remove the spaces.', pattern: /^\S*$/ },
 ]
 
-const EMAIL = z
-  .string()
-  .trim()
-  .min(1, 'Enter your email address.')
-  .max(254, maxLength(254))
-  .pipe(z.email('Enter a valid email address.'))
-
-const NAME = z
-  .string()
-  .trim()
-  .min(1, REQUIRED)
-  .max(NAME_MAX_LENGTH, maxLength(NAME_MAX_LENGTH))
-  .regex(NAME_PATTERN, 'Use letters, spaces, hyphens and apostrophes only.')
-
-const PHONE = z
-  .string()
-  .trim()
-  .refine(
-    (phone) => phone === '' || PHONE_PATTERN.test(phone),
-    'Use 6 to 20 digits, spaces or dashes, with an optional + first.',
-  )
-
 const PASSWORD = PASSWORD_RULES.reduce((schema, rule) => schema.regex(rule.pattern, rule.message), z.string())
 
 export const LOGIN_SCHEMA = z.object({
-  email: EMAIL,
+  email: EMAIL_SCHEMA,
   password: z.string().min(1, 'Enter your password.').pipe(PASSWORD),
 })
 
 export const SIGNUP_SCHEMA = z.object({
-  firstName: NAME,
-  lastName: NAME,
-  email: EMAIL,
+  firstName: PERSON_NAME_SCHEMA,
+  lastName: PERSON_NAME_SCHEMA,
+  email: EMAIL_SCHEMA,
   password: PASSWORD,
   news: z.boolean(),
 })
 
-export const DETAILS_SCHEMA = z.object({ firstName: NAME, lastName: NAME, phone: PHONE })
+export const DETAILS_SCHEMA = z.object({
+  firstName: PERSON_NAME_SCHEMA,
+  lastName: PERSON_NAME_SCHEMA,
+  phone: PHONE_SCHEMA,
+})
 
 export const ADDRESS_SCHEMA = z.object({
-  street: z.string().trim().min(1, REQUIRED).max(200, maxLength(200)),
+  street: z.string().trim().min(1, REQUIRED_MESSAGE).max(200, maxLengthMessage(200)),
   postcode: z
     .string()
     .trim()
-    .min(1, REQUIRED)
+    .min(1, REQUIRED_MESSAGE)
     .regex(POSTCODE_PATTERN, 'Use 3 to 10 letters, digits, spaces or dashes.'),
   city: z
     .string()
     .trim()
-    .min(1, REQUIRED)
-    .max(85, maxLength(85))
-    .regex(NAME_PATTERN, 'Use letters, spaces, hyphens and apostrophes only.'),
-  country: z.string().min(1, REQUIRED),
-  door: z.string().trim().max(200, maxLength(200)),
+    .min(1, REQUIRED_MESSAGE)
+    .max(85, maxLengthMessage(85))
+    .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE),
+  country: z.string().min(1, REQUIRED_MESSAGE),
+  door: z.string().trim().max(200, maxLengthMessage(200)),
 })
 
 export const LOGIN_FIELDS = LOGIN_SCHEMA.keyof().options
@@ -96,8 +77,6 @@ export const DETAILS_FIELDS = DETAILS_SCHEMA.keyof().options
 export const ADDRESS_FIELDS = ADDRESS_SCHEMA.keyof().options
 
 export const ADDRESS_ISSUE_PREFIX = 'address.'
-
-export const FORM_MODE = 'onTouched'
 
 export const LOGIN_PERKS = [
   'Check out in a few clicks',

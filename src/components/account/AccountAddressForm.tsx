@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { FORM_MODE } from '../../constants'
 import { useUpdateAccount } from '../../hooks/account/useUpdateAccount'
 import { saveState, setApiErrors } from '../../lib/forms'
 import type { ApiError } from '../../services/ApiError'
@@ -11,7 +12,7 @@ import { FormStack } from '../ui/FormStack'
 import { SelectField } from '../ui/SelectField'
 import { TextField } from '../ui/TextField'
 import { AccountPanelHead } from './AccountPanelHead'
-import { ADDRESS_FIELDS, ADDRESS_ISSUE_PREFIX, ADDRESS_SCHEMA, FORM_MODE } from './constants'
+import { ADDRESS_FIELDS, ADDRESS_ISSUE_PREFIX, ADDRESS_SCHEMA } from './constants'
 import { SaveStatus } from './SaveStatus'
 import type { AddressValues } from './types'
 import styles from './AccountAddressForm.module.css'
@@ -90,7 +91,7 @@ export function AccountAddressForm({ address, countries }: Pick<Account, 'addres
         <span>We deliver to the EU only. Boxes with wine need an adult (18+) to sign for them.</span>
       </p>
       <div className={styles.actions}>
-        <button className="btn btn-primary" disabled={!isDirty || isPending}>
+        <button type="submit" className="btn btn-primary" disabled={!isDirty || isPending}>
           {isPending ? 'Saving…' : 'Save address'}
         </button>
         {address && (
