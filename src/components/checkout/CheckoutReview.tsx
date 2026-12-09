@@ -40,7 +40,7 @@ export function CheckoutReview({
           </div>
         )}
       </dl>
-      <p className="label-muted" style={{ fontSize: 13, lineHeight: 1.55 }}>
+      <p className={`label-muted ${styles.terms}`}>
         By placing the order you agree to our terms of sale
         {needsAge ? ' and confirm you are of legal drinking age in the destination country.' : '.'}
       </p>
