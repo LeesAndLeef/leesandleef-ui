@@ -18,3 +18,5 @@ export function setApiErrors<T extends FieldValues>(
 
 export const saveState = (isDirty: boolean, saved: boolean): SaveState =>
   isDirty ? 'dirty' : saved ? 'saved' : 'clean'
+
+export const maxLengthMessage = (max: number) => `Use at most ${max} characters.`

@@ -73,7 +73,9 @@ export function CheckoutPaymentForm({
       <label className="check">
         <input type="checkbox" defaultChecked /> Billing address same as delivery
       </label>
-      <button className="btn btn-primary btn-lg">Review order →</button>
+      <button type="submit" className="btn btn-primary btn-lg">
+        Review order →
+      </button>
     </CheckoutForm>
   )
 }

@@ -16,9 +16,11 @@ import type { CheckoutAddress, CheckoutDetails, Pay } from '../../components/che
 import { ErrorPage } from '../../components/layout/ErrorPage'
 import { FallbackPage } from '../../components/layout/FallbackPage'
 import { PageLayout } from '../../components/layout/PageLayout'
+import { useAccount } from '../../hooks/account/useAccount'
 import { useCart } from '../../hooks/cart/useCart'
 import { useShippingOptions } from '../../hooks/cart/useShippingOptions'
 import { useSite } from '../../hooks/site/useSite'
+import { addressFromAccount, detailsFromAccount } from '../../lib/checkout'
 import { formatCurrency } from '../../lib/currency'
 import { newOrderNumber } from '../../lib/orderNumber'
 import { shipCountryNames } from '../../lib/site'
@@ -31,28 +33,18 @@ export default function CheckoutPage() {
   const countries = shipCountryNames(useSite())
   const [order, setOrder] = useState<Order | null>(null)
   const [step, setStep] = useState(1)
-  const [details, setDetails] = useState<CheckoutDetails>({
-    first: '',
-    last: '',
-    email: '',
-    phone: '',
-    age: false,
-    news: false,
-  })
-  const [address, setAddress] = useState<CheckoutAddress>({
-    street: '',
-    postcode: '',
-    city: '',
-    country: countries[0],
-    door: '',
-  })
+  const accountQuery = useAccount()
+  const [enteredDetails, setEnteredDetails] = useState<CheckoutDetails | null>(null)
+  const [enteredAddress, setEnteredAddress] = useState<CheckoutAddress | null>(null)
   const [ship, setShip] = useState<ShipMethod>('std')
   const [pay, setPay] = useState<Pay>('card')
 
   if (cartQuery.isError || shipsQuery.isError)
     return <ErrorPage onRetry={() => (cartQuery.refetch(), shipsQuery.refetch())} />
-  if (cartQuery.isPending || shipsQuery.isPending) return <FallbackPage />
+  if (cartQuery.isPending || shipsQuery.isPending || accountQuery.isPending) return <FallbackPage />
 
+  const details = enteredDetails ?? detailsFromAccount(accountQuery.data)
+  const address = enteredAddress ?? addressFromAccount(accountQuery.data, countries)
   const cart = cartQuery.data
   const ships = shipsQuery.data
   const { lines, totals } = cart
@@ -101,8 +93,10 @@ export default function CheckoutPage() {
                 <CheckoutDetailsForm
                   details={details}
                   needsAge={needsAge}
-                  onChange={setDetails}
-                  onContinue={() => setStep(2)}
+                  onContinue={(values) => {
+                    setEnteredDetails(values)
+                    setStep(2)
+                  }}
                 />
               </CheckoutStep>
               <CheckoutStep
@@ -118,7 +112,7 @@ export default function CheckoutPage() {
                   ship={ship}
                   onShipChange={setShip}
                   address={address}
-                  onAddressChange={setAddress}
+                  onAddressChange={setEnteredAddress}
                   onContinue={() => setStep(3)}
                 />
               </CheckoutStep>

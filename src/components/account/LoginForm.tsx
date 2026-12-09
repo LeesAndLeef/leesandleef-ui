@@ -1,5 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useForm } from 'react-hook-form'
+import { FORM_MODE } from '../../constants'
 import { useLogin } from '../../hooks/auth/useLogin'
 import { setApiErrors } from '../../lib/forms'
 import { FieldGrid } from '../ui/FieldGrid'
@@ -7,7 +8,7 @@ import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
 import { PasswordField } from '../ui/PasswordField'
 import { TextField } from '../ui/TextField'
-import { FORM_MODE, LOGIN_FIELDS, LOGIN_SCHEMA } from './constants'
+import { LOGIN_FIELDS, LOGIN_SCHEMA } from './constants'
 import type { LoginValues } from './types'
 
 export function LoginForm({ onLoggedIn }: { onLoggedIn: () => void }) {
@@ -47,7 +48,7 @@ export function LoginForm({ onLoggedIn }: { onLoggedIn: () => void }) {
           {...register('password')}
         />
       </FieldGrid>
-      <button className="btn btn-primary btn-lg" disabled={isPending}>
+      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
         {isPending ? 'Logging in…' : 'Log in'}
       </button>
     </FormStack>

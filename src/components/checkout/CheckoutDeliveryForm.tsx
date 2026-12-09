@@ -105,7 +105,9 @@ export function CheckoutDeliveryForm({
         <span className="mono label-wine">Heat</span>
         <span>If it's above 28 °C on your packing day, we hold the box and email you. Wine hates hot vans.</span>
       </div>
-      <button className="btn btn-primary btn-lg">Continue to payment →</button>
+      <button type="submit" className="btn btn-primary btn-lg">
+        Continue to payment →
+      </button>
     </CheckoutForm>
   )
 }

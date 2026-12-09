@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useId } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
+import { FORM_MODE } from '../../constants'
 import { useSignup } from '../../hooks/auth/useSignup'
 import { useSubscribeNewsletter } from '../../hooks/newsletter/useSubscribeNewsletter'
 import { setApiErrors } from '../../lib/forms'
@@ -12,7 +13,7 @@ import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
 import { PasswordField } from '../ui/PasswordField'
 import { TextField } from '../ui/TextField'
-import { FORM_MODE, SIGNUP_FIELDS, SIGNUP_SCHEMA } from './constants'
+import { SIGNUP_FIELDS, SIGNUP_SCHEMA } from './constants'
 import { PasswordChecklist } from './PasswordChecklist'
 import type { SignupValues } from './types'
 import styles from './SignupForm.module.css'
@@ -90,7 +91,7 @@ export function SignupForm({ onSignedUp }: { onSignedUp: () => void }) {
       <CheckField {...register('news')}>
         <strong>Send me one email per release.</strong> Optional, unsubscribe any time.
       </CheckField>
-      <button className="btn btn-primary btn-lg" disabled={isPending}>
+      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
         {isPending ? 'Creating your account…' : 'Create account'}
       </button>
       <p className={styles.terms}>By creating an account you agree to our terms of sale and privacy policy.</p>

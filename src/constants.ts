@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
 
 export const DEFAULT_CURRENCY = 'EUR'
@@ -38,3 +40,37 @@ export const QUERY_KEYS = {
   ACCOUNT: ['account'],
   ORDERS: ['orders'],
 } as const
+
+export const REQUIRED_MESSAGE = 'This field is required.'
+
+export const NAME_MAX_LENGTH = 50
+
+export const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
+
+export const NAME_PATTERN_MESSAGE = 'Use letters, spaces, hyphens and apostrophes only.'
+
+const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
+
+export const EMAIL_SCHEMA = z
+  .string()
+  .trim()
+  .min(1, 'Enter your email address.')
+  .max(254, maxLengthMessage(254))
+  .pipe(z.email('Enter a valid email address.'))
+
+export const PERSON_NAME_SCHEMA = z
+  .string()
+  .trim()
+  .min(1, REQUIRED_MESSAGE)
+  .max(NAME_MAX_LENGTH, maxLengthMessage(NAME_MAX_LENGTH))
+  .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE)
+
+export const PHONE_SCHEMA = z
+  .string()
+  .trim()
+  .refine(
+    (phone) => phone === '' || PHONE_PATTERN.test(phone),
+    'Use 6 to 20 digits, spaces or dashes, with an optional + first.',
+  )
+
+export const FORM_MODE = 'onTouched'

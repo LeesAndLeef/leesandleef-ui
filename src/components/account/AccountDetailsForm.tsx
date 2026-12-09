@@ -1,6 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { FORM_MODE } from '../../constants'
 import { useUpdateAccount } from '../../hooks/account/useUpdateAccount'
 import { saveState, setApiErrors } from '../../lib/forms'
 import type { Account } from '../../types'
@@ -9,7 +10,7 @@ import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
 import { TextField } from '../ui/TextField'
 import { AccountPanelHead } from './AccountPanelHead'
-import { DETAILS_FIELDS, DETAILS_SCHEMA, FORM_MODE } from './constants'
+import { DETAILS_FIELDS, DETAILS_SCHEMA } from './constants'
 import { SaveStatus } from './SaveStatus'
 import type { DetailsValues } from './types'
 import styles from './AccountDetailsForm.module.css'
@@ -80,7 +81,7 @@ export function AccountDetailsForm({
         />
       </FieldGrid>
       <div className={styles.actions}>
-        <button className="btn btn-primary" disabled={!isDirty || isPending}>
+        <button type="submit" className="btn btn-primary" disabled={!isDirty || isPending}>
           {isPending ? 'Saving…' : 'Save details'}
         </button>
         <SaveStatus state={saveState(isDirty, saved)} />
