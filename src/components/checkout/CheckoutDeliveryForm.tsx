@@ -1,7 +1,7 @@
 import { formatCurrency } from '../../lib/currency'
 import { submitHandler } from '../../lib/submitHandler'
 import type { ShipMethod, ShipOption } from '../../types'
-import { CheckoutFieldGrid } from './CheckoutFieldGrid'
+import { FieldGrid } from '../ui/FieldGrid'
 import { CheckoutForm } from './CheckoutForm'
 import type { CheckoutAddress } from './types'
 import styles from './CheckoutDeliveryForm.module.css'
@@ -45,7 +45,7 @@ export function CheckoutDeliveryForm({
         ))}
       </fieldset>
       {ship !== 'pick' && (
-        <CheckoutFieldGrid>
+        <FieldGrid>
           <label className="fld" style={{ gridColumn: '1 / -1' }}>
             Street and number
             <input
@@ -99,7 +99,7 @@ export function CheckoutDeliveryForm({
               onChange={(e) => onAddressChange({ ...address, door: e.target.value })}
             />
           </label>
-        </CheckoutFieldGrid>
+        </FieldGrid>
       )}
       <div className={styles.noteRow}>
         <span className="mono label-wine">Heat</span>

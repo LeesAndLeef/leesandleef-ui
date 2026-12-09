@@ -57,7 +57,7 @@ export default function WinePage() {
           producer={wine.growerName}
         />
         <p className="lede">{detail.story}</p>
-        <ProductTags tags={detail.tags} />
+        <ProductTags tags={detail.tags} notice="18+ only" />
         {wine.vintages.length > 1 && (
           <ProductOptionPicker
             legend="Vintage"

@@ -1,0 +1,12 @@
+.root {
+  font-size: 11px;
+}
+.dirty {
+  color: var(--wine);
+}
+.saved {
+  color: var(--olive-700);
+}
+.clean {
+  color: var(--muted);
+}

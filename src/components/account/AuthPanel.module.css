@@ -1,0 +1,120 @@
+.section {
+  border-bottom: 1px solid var(--ink);
+}
+.root {
+  padding-top: 64px;
+  padding-bottom: 80px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(460px, 100%), 1fr));
+  gap: 48px;
+  align-items: start;
+}
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.title {
+  margin: 0;
+  font-size: clamp(52px, 6.4vw, 100px);
+}
+.lede {
+  margin: 0;
+  max-width: 520px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+.perks {
+  margin: 0;
+  padding: 0;
+  max-width: 520px;
+  list-style: none;
+  border-top: 1px solid var(--ink);
+}
+.perks li {
+  padding: 14px 0;
+  display: flex;
+  gap: 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 15px;
+}
+.perks li > :first-child {
+  width: 24px;
+}
+.note {
+  margin: 0;
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+.panel {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+}
+.panel::before,
+.panel::after {
+  content: "";
+  position: absolute;
+}
+.login::before {
+  right: -40px;
+  top: -40px;
+  width: 180px;
+  height: 180px;
+  background: var(--wine);
+}
+.login::after {
+  left: -30px;
+  bottom: -30px;
+  width: 120px;
+  height: 120px;
+  background: var(--olive-300);
+}
+.signup::before {
+  right: -40px;
+  bottom: -40px;
+  width: 180px;
+  height: 180px;
+  background: var(--wine);
+}
+.signup::after {
+  display: none;
+}
+.card {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.formTitle {
+  margin: 0;
+  font-size: 28px;
+}
+.footer {
+  padding-top: 18px;
+  border-top: 1px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  font-size: 15px;
+}
+.footer p {
+  margin: 0;
+}
+.footer a {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .panel,
+  .card {
+    padding: 20px;
+  }
+}

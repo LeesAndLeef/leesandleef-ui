@@ -24,6 +24,9 @@ yarn dev               # Vite proxies /api to the API, so the cart and session c
 | `/quiz`          | Taste quiz → mixed-six recommendation |
 | `/cart`          | Cart                                  |
 | `/checkout`      | Four-step checkout and confirmation   |
+| `/login`         | Log in                                |
+| `/signup`        | Create an account                     |
+| `/account`       | Details and delivery address          |
 
 ## Structure
 
@@ -34,7 +37,7 @@ yarn dev               # Vite proxies /api to the API, so the cart and session c
 - `src/hooks/` — standalone hooks at the root (`useCountdown`, `useKeyedState`, `useReadProgress`), the generic `useGetData` (queries) and `useMutateData` (mutations), and one folder per API feature with its React Query hooks. Catalog hooks (`wine/useWines`, `wine/useWine`, `oil/useOils`, `grower/useGrowers`, `article/useArticles`, `site/useSite`, `quiz/useQuiz`, `product/useProducts`) use Suspense and return data directly; the others (`cart/useCart`, `search/useSearch`, `account/useAccount`, …) return the query result. Cart writes put the returned priced cart straight into the cache
 - `src/lib/` — every plain function: `catalogQueries.ts` (query options for every catalog list and `prefetchCatalog()`, run at startup), `queryClient.ts` (React Query defaults; a 401 logs the account out of the cache), `links.ts` (adds `path` to API wines, oils, club plans and cart items), `assets.ts` (turns API picture paths into URLs), `apiPath.ts` (encodes ids into endpoint paths), `pickByIds.ts` (featured items by id), `paths.ts` (`winePath()`, `oilPath()`), `wine.ts` and `oil.ts` (default vintage and size, vintage and size options, product page tags and gallery shots), `growers.ts` (`stockLabel()`, `nextGrower()`), `site.ts` (ship country lists), `club.ts` (the shipping FAQ answer), `search.ts` (the results summary), `productPlace.ts` (region and place labels), `orderNumber.ts`, `currency.ts` (`formatCurrency()` with `Intl.NumberFormat` in `DEFAULT_CURRENCY`; `{ cents: true }` for cart and checkout amounts), `countdown.ts`, `nav.ts` (`isNavActive()`), `italics.ts`, `toggle.ts`, `tabs.ts`, `tone.ts`, `submitHandler.ts`, `scene/` (illustration helpers), `cart.ts` (line keys, the added-to-cart message)
 - `src/pages/` — one folder per route page. Each page holds its own code (route lookup, redirects, page state and layout) and composes sections from `src/components/<concern>/`; its own stylesheet, if any, sits next to it. There are no `*View` wrappers
-- `src/state/` — client-only UI state in Zustand stores: `useCartNotice` (the added-to-cart toast). The cart itself is on the API, which prices it: −10% on 6+ wines, promo `HARVEST10`, free EU delivery from €120, Club plans ship free
+- `src/state/` — client-only UI state in Zustand stores: `useCartNotice` (the added-to-cart toast), `useReturnTo` (where to go after logging in). The cart itself is on the API, which prices it: −10% on 6+ wines, promo `HARVEST10`, free EU delivery from €120, Club plans ship free
 
 Checkout isn't connected yet: `placeOrder` in `src/pages/Checkout/CheckoutPage.tsx` fakes the order. The API side is ready (`usePlaceOrder()`; checkout needs an account, and card payments return a Stripe `clientSecret`).
 

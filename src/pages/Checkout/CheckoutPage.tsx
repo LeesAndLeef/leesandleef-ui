@@ -58,6 +58,7 @@ export default function CheckoutPage() {
   const { lines, totals } = cart
   if (!order && lines.length === 0) return <Navigate to={CART_ROUTE} replace />
 
+  const needsAge = totals.ageCheck
   const curShip = ships.find((s) => s.id === ship) ?? ships[0]
   const total = curShip.total
   const fullName = `${details.first} ${details.last}`.trim()
@@ -74,6 +75,7 @@ export default function CheckoutPage() {
       shipName: curShip.name,
       payName: PAY_NAMES[pay],
       total,
+      ageCheck: needsAge,
       lines,
     })
     window.scrollTo(0, 0)
@@ -94,9 +96,14 @@ export default function CheckoutPage() {
                 title="Your details"
                 step={step}
                 onEdit={() => setStep(1)}
-                summary={`${fullName} · ${details.email} · 18+ confirmed`}
+                summary={`${fullName} · ${details.email}${needsAge ? ' · 18+ confirmed' : ''}`}
               >
-                <CheckoutDetailsForm details={details} onChange={setDetails} onContinue={() => setStep(2)} />
+                <CheckoutDetailsForm
+                  details={details}
+                  needsAge={needsAge}
+                  onChange={setDetails}
+                  onContinue={() => setStep(2)}
+                />
               </CheckoutStep>
               <CheckoutStep
                 n={2}
@@ -120,6 +127,7 @@ export default function CheckoutPage() {
               </CheckoutStep>
               <CheckoutStep n={4} title="Review & pay" step={step} last>
                 <CheckoutReview
+                  needsAge={needsAge}
                   contact={`${fullName} · ${details.email}`}
                   shipTo={`${addressLine} — ${curShip.name}`}
                   payment={PAY_NAMES[pay]}

@@ -1,0 +1,79 @@
+.root {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 16px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--ink-a20);
+  align-items: center;
+}
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.meta {
+  color: var(--muted);
+}
+.title {
+  font-size: 17px;
+  font-weight: 600;
+}
+.items {
+  font-size: 14px;
+  color: var(--muted);
+}
+.thumbs {
+  display: flex;
+  gap: 6px;
+  color: var(--sage);
+}
+.thumb {
+  width: 40px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+}
+.end {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+}
+.status {
+  padding: 5px 9px;
+  font-size: 11px;
+  background: var(--bone);
+  color: var(--ink);
+}
+.paid,
+.shipped {
+  color: var(--paper);
+}
+.paid {
+  background: var(--olive-700);
+}
+.shipped {
+  background: var(--wine);
+}
+.cancelled {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+.total {
+  font-size: 22px;
+}
+.action {
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.action:hover {
+  background: var(--ink);
+  color: var(--paper);
+}

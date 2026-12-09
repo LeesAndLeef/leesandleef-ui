@@ -1,16 +1,18 @@
 import { useState } from 'react'
 import { submitHandler } from '../../lib/submitHandler'
-import { CheckoutFieldGrid } from './CheckoutFieldGrid'
+import { FieldGrid } from '../ui/FieldGrid'
 import { CheckoutForm } from './CheckoutForm'
 import type { CheckoutDetails } from './types'
 import styles from './CheckoutDetailsForm.module.css'
 
 export function CheckoutDetailsForm({
   details,
+  needsAge,
   onChange,
   onContinue,
 }: {
   details: CheckoutDetails
+  needsAge: boolean
   onChange: (details: CheckoutDetails) => void
   onContinue: () => void
 }) {
@@ -19,11 +21,11 @@ export function CheckoutDetailsForm({
   return (
     <CheckoutForm
       onSubmit={submitHandler(() => {
-        if (!details.age) return setAgeErr(true)
+        if (needsAge && !details.age) return setAgeErr(true)
         onContinue()
       })}
     >
-      <CheckoutFieldGrid>
+      <FieldGrid>
         <label className="fld">
           First name
           <input
@@ -68,27 +70,33 @@ export function CheckoutDetailsForm({
             onChange={(e) => onChange({ ...details, phone: e.target.value })}
           />
         </label>
-      </CheckoutFieldGrid>
-      <label className={`${styles.ageCheck} ${ageErr ? styles.hasError : ''}`}>
-        <input
-          type="checkbox"
-          checked={details.age}
-          aria-invalid={ageErr}
-          aria-describedby={ageErr ? 'age-err' : undefined}
-          onChange={() => {
-            onChange({ ...details, age: !details.age })
-            setAgeErr(false)
-          }}
-        />
-        <span>
-          <strong>I confirm I am 18 or older.</strong> The courier will check ID on delivery and can't leave wine with a
-          neighbour.
-        </span>
-      </label>
-      {ageErr && (
-        <span id="age-err" role="alert" className={styles.fieldError}>
-          Please confirm your age to continue.
-        </span>
+      </FieldGrid>
+      {needsAge ? (
+        <>
+          <label className={`${styles.ageCheck} ${ageErr ? styles.hasError : ''}`}>
+            <input
+              type="checkbox"
+              checked={details.age}
+              aria-invalid={ageErr}
+              aria-describedby={ageErr ? 'age-err' : undefined}
+              onChange={() => {
+                onChange({ ...details, age: !details.age })
+                setAgeErr(false)
+              }}
+            />
+            <span>
+              <strong>I confirm I am 18 or older.</strong> The courier will check ID on delivery and can't leave wine
+              with a neighbour.
+            </span>
+          </label>
+          {ageErr && (
+            <span id="age-err" role="alert" className={styles.fieldError}>
+              Please confirm your age to continue.
+            </span>
+          )}
+        </>
+      ) : (
+        <span className={`mono ${styles.noAgeCheck}`}>Olive oil only — no age check needed</span>
       )}
       <label className="check">
         <input type="checkbox" checked={details.news} onChange={() => onChange({ ...details, news: !details.news })} />{' '}

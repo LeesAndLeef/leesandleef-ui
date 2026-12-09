@@ -25,3 +25,10 @@
   margin: 3px 0 0;
   flex-shrink: 0;
 }
+.noAgeCheck {
+  align-self: flex-start;
+  padding: 10px 12px;
+  background: var(--bone);
+  color: var(--olive-700);
+  font-size: 11px;
+}
