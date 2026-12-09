@@ -1,0 +1,26 @@
+.inner {
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+.panel {
+  padding: 40px;
+  color: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.title {
+  margin: 0;
+  font-size: 40px;
+}
+.text {
+  margin: 0;
+  font-size: 16px;
+  color: var(--sage);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}

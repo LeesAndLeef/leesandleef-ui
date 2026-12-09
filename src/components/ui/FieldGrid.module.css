@@ -1,0 +1,14 @@
+.fieldGrid {
+  --field-height: 52px;
+  display: grid;
+  gap: 16px;
+}
+.regular {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+.compact {
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+}
+.fieldGrid :global(.input) {
+  height: var(--field-height);
+}

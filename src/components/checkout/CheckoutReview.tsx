@@ -7,6 +7,7 @@ export function CheckoutReview({
   payment,
   giftNote,
   total,
+  needsAge,
   onPlaceOrder,
 }: {
   contact: string
@@ -14,6 +15,7 @@ export function CheckoutReview({
   payment: string
   giftNote: string | null
   total: number
+  needsAge: boolean
   onPlaceOrder: () => void
 }) {
   return (
@@ -38,9 +40,9 @@ export function CheckoutReview({
           </div>
         )}
       </dl>
-      <p className="label-muted" style={{ fontSize: 13, lineHeight: 1.55 }}>
-        By placing the order you agree to our terms of sale and confirm you are of legal drinking age in the destination
-        country.
+      <p className={`label-muted ${styles.terms}`}>
+        By placing the order you agree to our terms of sale
+        {needsAge ? ' and confirm you are of legal drinking age in the destination country.' : '.'}
       </p>
       <button className={`btn btn-primary ${styles.placeBtn}`} onClick={onPlaceOrder}>
         <span>Place order</span>

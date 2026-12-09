@@ -28,6 +28,11 @@ export class AuthService extends BaseService<Account> {
     return this.toModel(await this.httpClient.post<Account>(API_ENDPOINTS.AUTH_LOGIN, input))
   }
 
+  async getSession(signal?: AbortSignal) {
+    const account = await this.httpClient.get<Account | null>(API_ENDPOINTS.AUTH_SESSION, { signal })
+    return account && this.toModel(account)
+  }
+
   async logout() {
     await this.httpClient.post<void>(API_ENDPOINTS.AUTH_LOGOUT)
   }

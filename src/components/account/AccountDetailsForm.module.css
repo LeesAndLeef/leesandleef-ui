@@ -1,0 +1,10 @@
+.root {
+  gap: 28px;
+  max-width: 760px;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}

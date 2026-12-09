@@ -1,0 +1,8 @@
+.control[aria-invalid="true"] {
+  border-color: var(--wine);
+  border-width: 2px;
+}
+.control:disabled {
+  background: var(--bone);
+  color: var(--muted);
+}

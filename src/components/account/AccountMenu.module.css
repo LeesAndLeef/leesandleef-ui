@@ -1,0 +1,53 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--ink);
+}
+.item {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 0;
+  border-bottom: 1px solid var(--ink-a25);
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+.item:hover {
+  color: var(--wine);
+}
+.current,
+.current:hover {
+  border-bottom-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-weight: 600;
+}
+.label {
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.num {
+  font-size: 11px;
+  opacity: 0.7;
+}
+.meta {
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0.75;
+}
+
+@media (max-width: 760px) {
+  .meta {
+    display: none;
+  }
+}

@@ -246,6 +246,7 @@ export interface Order {
   shipName: string
   payName: string
   total: number
+  ageCheck: boolean
   lines: CartPricedLine[]
 }
 
@@ -393,6 +394,7 @@ export interface CartTotals {
   goodsAfter: number
   shipping: number
   total: number
+  ageCheck: boolean
 }
 
 export interface Cart {
@@ -569,3 +571,5 @@ export interface OilList {
   oils: Oil[]
   meta: OilListMeta
 }
+
+export type SaveState = 'dirty' | 'saved' | 'clean'

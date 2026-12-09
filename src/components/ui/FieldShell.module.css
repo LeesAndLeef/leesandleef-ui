@@ -1,0 +1,24 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.error {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wine);
+}
+.control {
+  position: relative;
+}
+.end {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  height: var(--field-height, 48px);
+  display: flex;
+  align-items: center;
+}

@@ -10,3 +10,9 @@ export interface CartNoticeState {
   show: (notice: CartNotice) => void
   dismiss: () => void
 }
+
+export interface ReturnToState {
+  path: string | null
+  set: (path: string) => void
+  clear: () => void
+}

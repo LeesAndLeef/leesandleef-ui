@@ -42,7 +42,7 @@ export function CheckoutConfirmation({ order }: { order: Order }) {
           ['Today', 'Order confirmed'],
           ['Friday', 'Packed by hand'],
           ['+1 day', 'Tracking link emailed'],
-          ['2-5 days', 'At your door, adult signature'],
+          ['2-5 days', order.ageCheck ? 'At your door, adult signature' : 'At your door'],
         ].map(([when, what]) => (
           <li key={when}>
             <span className="mono">{when}</span>

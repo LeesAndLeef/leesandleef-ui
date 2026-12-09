@@ -31,3 +31,7 @@
 .placeBtn :global(.disp) {
   font-size: 24px;
 }
+.terms {
+  font-size: 13px;
+  line-height: 1.55;
+}
