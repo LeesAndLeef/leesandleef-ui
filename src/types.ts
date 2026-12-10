@@ -1,3 +1,6 @@
+import type { z } from 'zod'
+import type { ADDRESS_SCHEMA } from './constants'
+
 export type WineFilterType = 'Red' | 'White' | 'Orange' | 'Rosé' | 'Sparkling'
 export type WineType = WineFilterType | 'Dessert'
 export type WineSort = 'newest' | 'price-asc' | 'price-desc' | 'left'
@@ -573,3 +576,5 @@ export interface OilList {
 }
 
 export type SaveState = 'dirty' | 'saved' | 'clean'
+
+export type AddressValues = z.infer<typeof ADDRESS_SCHEMA>

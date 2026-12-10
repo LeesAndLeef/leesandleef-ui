@@ -12,7 +12,7 @@ import { CheckoutReview } from '../../components/checkout/CheckoutReview'
 import { CheckoutStep } from '../../components/checkout/CheckoutStep'
 import { CheckoutSummary } from '../../components/checkout/CheckoutSummary'
 import { PAY_NAMES } from '../../components/checkout/constants'
-import type { CheckoutAddress, CheckoutDetails, Pay } from '../../components/checkout/types'
+import type { CheckoutDetails, Pay } from '../../components/checkout/types'
 import { ErrorPage } from '../../components/layout/ErrorPage'
 import { FallbackPage } from '../../components/layout/FallbackPage'
 import { PageLayout } from '../../components/layout/PageLayout'
@@ -25,7 +25,7 @@ import { formatCurrency } from '../../lib/currency'
 import { newOrderNumber } from '../../lib/orderNumber'
 import { shipCountryNames } from '../../lib/site'
 import { CART_ROUTE } from '../../routes'
-import type { Order, ShipMethod } from '../../types'
+import type { AddressValues, Order, ShipMethod } from '../../types'
 
 export default function CheckoutPage() {
   const cartQuery = useCart()
@@ -35,7 +35,7 @@ export default function CheckoutPage() {
   const [step, setStep] = useState(1)
   const accountQuery = useAccount()
   const [enteredDetails, setEnteredDetails] = useState<CheckoutDetails | null>(null)
-  const [enteredAddress, setEnteredAddress] = useState<CheckoutAddress | null>(null)
+  const [enteredAddress, setEnteredAddress] = useState<AddressValues | null>(null)
   const [ship, setShip] = useState<ShipMethod>('std')
   const [pay, setPay] = useState<Pay>('card')
 
@@ -55,9 +55,8 @@ export default function CheckoutPage() {
   const total = curShip.total
   const fullName = `${details.first} ${details.last}`.trim()
   const addressLine =
-    ship === 'pick'
-      ? 'Collect at the cellar'
-      : `${address.street}, ${address.postcode} ${address.city}, ${address.country}`
+    ship === 'pick' ? null : `${address.street}, ${address.postcode} ${address.city}, ${address.country}`
+  const shipPrice = curShip.price ? formatCurrency(curShip.price, { cents: true }) : 'Free'
 
   function placeOrder() {
     setOrder({
@@ -104,7 +103,7 @@ export default function CheckoutPage() {
                 title="Delivery"
                 step={step}
                 onEdit={() => setStep(2)}
-                summary={`${curShip.name} · ${curShip.price ? formatCurrency(curShip.price, { cents: true }) : 'Free'} · ${addressLine}`}
+                summary={[curShip.name, shipPrice, addressLine].filter(Boolean).join(' · ')}
               >
                 <CheckoutDeliveryForm
                   ships={ships}
@@ -112,8 +111,10 @@ export default function CheckoutPage() {
                   ship={ship}
                   onShipChange={setShip}
                   address={address}
-                  onAddressChange={setEnteredAddress}
-                  onContinue={() => setStep(3)}
+                  onContinue={(values) => {
+                    setEnteredAddress(values)
+                    setStep(3)
+                  }}
                 />
               </CheckoutStep>
               <CheckoutStep n={3} title="Payment" step={step} onEdit={() => setStep(3)} summary={PAY_NAMES[pay]}>
@@ -123,7 +124,7 @@ export default function CheckoutPage() {
                 <CheckoutReview
                   needsAge={needsAge}
                   contact={`${fullName} · ${details.email}`}
-                  shipTo={`${addressLine} — ${curShip.name}`}
+                  shipTo={addressLine ? `${addressLine} — ${curShip.name}` : curShip.name}
                   payment={PAY_NAMES[pay]}
                   giftNote={cart.giftNote}
                   total={total}

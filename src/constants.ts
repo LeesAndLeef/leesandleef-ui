@@ -49,6 +49,7 @@ export const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
 
 export const NAME_PATTERN_MESSAGE = 'Use letters, spaces, hyphens and apostrophes only.'
 
+const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
 const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
 
 export const EMAIL_SCHEMA = z
@@ -74,3 +75,28 @@ export const PHONE_SCHEMA = z
   )
 
 export const FORM_MODE = 'onTouched'
+
+export const ADDRESS_SCHEMA = z.object({
+  street: z.string().trim().min(1, REQUIRED_MESSAGE).max(200, maxLengthMessage(200)),
+  postcode: z
+    .string()
+    .trim()
+    .min(1, REQUIRED_MESSAGE)
+    .regex(POSTCODE_PATTERN, 'Use 3 to 10 letters, digits, spaces or dashes.'),
+  city: z
+    .string()
+    .trim()
+    .min(1, REQUIRED_MESSAGE)
+    .max(85, maxLengthMessage(85))
+    .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE),
+  country: z.string().min(1, REQUIRED_MESSAGE),
+  door: z.string().trim().max(200, maxLengthMessage(200)),
+})
+
+export const PICKUP_ADDRESS_SCHEMA = z.object({
+  street: z.string(),
+  postcode: z.string(),
+  city: z.string(),
+  country: z.string(),
+  door: z.string(),
+})
