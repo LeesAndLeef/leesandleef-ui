@@ -16,7 +16,7 @@ import type { CheckoutDetails, Pay } from '../../components/checkout/types'
 import { ErrorPage } from '../../components/layout/ErrorPage'
 import { FallbackPage } from '../../components/layout/FallbackPage'
 import { PageLayout } from '../../components/layout/PageLayout'
-import { useAccount } from '../../hooks/account/useAccount'
+import { useRequireAccount } from '../../hooks/account/useRequireAccount'
 import { useCart } from '../../hooks/cart/useCart'
 import { useShippingOptions } from '../../hooks/cart/useShippingOptions'
 import { useSite } from '../../hooks/site/useSite'
@@ -33,18 +33,19 @@ export default function CheckoutPage() {
   const countries = shipCountryNames(useSite())
   const [order, setOrder] = useState<Order | null>(null)
   const [step, setStep] = useState(1)
-  const accountQuery = useAccount()
+  const accountQuery = useRequireAccount()
   const [enteredDetails, setEnteredDetails] = useState<CheckoutDetails | null>(null)
   const [enteredAddress, setEnteredAddress] = useState<AddressValues | null>(null)
   const [ship, setShip] = useState<ShipMethod>('std')
   const [pay, setPay] = useState<Pay>('card')
 
-  if (cartQuery.isError || shipsQuery.isError)
-    return <ErrorPage onRetry={() => (cartQuery.refetch(), shipsQuery.refetch())} />
-  if (cartQuery.isPending || shipsQuery.isPending || accountQuery.isPending) return <FallbackPage />
+  if (cartQuery.isError || shipsQuery.isError || accountQuery.isError)
+    return <ErrorPage onRetry={() => (cartQuery.refetch(), shipsQuery.refetch(), accountQuery.refetch())} />
+  if (cartQuery.isPending || shipsQuery.isPending || !accountQuery.data) return <FallbackPage />
 
-  const details = enteredDetails ?? detailsFromAccount(accountQuery.data)
-  const address = enteredAddress ?? addressFromAccount(accountQuery.data, countries)
+  const account = accountQuery.data
+  const details = enteredDetails ?? detailsFromAccount(account)
+  const address = enteredAddress ?? addressFromAccount(account, countries)
   const cart = cartQuery.data
   const ships = shipsQuery.data
   const { lines, totals } = cart
