@@ -1,21 +1,11 @@
 import { z } from 'zod'
-import {
-  EMAIL_SCHEMA,
-  NAME_PATTERN,
-  NAME_PATTERN_MESSAGE,
-  PERSON_NAME_SCHEMA,
-  PHONE_SCHEMA,
-  REQUIRED_MESSAGE,
-} from '../../constants'
-import { maxLengthMessage } from '../../lib/forms'
+import { ADDRESS_SCHEMA, EMAIL_SCHEMA, PERSON_NAME_SCHEMA, PHONE_SCHEMA } from '../../constants'
 import type { OrderStatus, SaveState } from '../../types'
 import type { AccountSection, PasswordRule } from './types'
 
 export const PASSWORD_MIN_LENGTH = 8
 
 export const PASSWORD_MAX_LENGTH = 50
-
-const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
 
 export const PASSWORD_RULES: readonly PasswordRule[] = [
   {
@@ -49,23 +39,6 @@ export const DETAILS_SCHEMA = z.object({
   firstName: PERSON_NAME_SCHEMA,
   lastName: PERSON_NAME_SCHEMA,
   phone: PHONE_SCHEMA,
-})
-
-export const ADDRESS_SCHEMA = z.object({
-  street: z.string().trim().min(1, REQUIRED_MESSAGE).max(200, maxLengthMessage(200)),
-  postcode: z
-    .string()
-    .trim()
-    .min(1, REQUIRED_MESSAGE)
-    .regex(POSTCODE_PATTERN, 'Use 3 to 10 letters, digits, spaces or dashes.'),
-  city: z
-    .string()
-    .trim()
-    .min(1, REQUIRED_MESSAGE)
-    .max(85, maxLengthMessage(85))
-    .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE),
-  country: z.string().min(1, REQUIRED_MESSAGE),
-  door: z.string().trim().max(200, maxLengthMessage(200)),
 })
 
 export const LOGIN_FIELDS = LOGIN_SCHEMA.keyof().options

@@ -1,13 +1,11 @@
 import type { z } from 'zod'
-import type { ADDRESS_SCHEMA, DETAILS_SCHEMA, LOGIN_SCHEMA, SIGNUP_SCHEMA } from './constants'
+import type { DETAILS_SCHEMA, LOGIN_SCHEMA, SIGNUP_SCHEMA } from './constants'
 
 export type LoginValues = z.infer<typeof LOGIN_SCHEMA>
 
 export type SignupValues = z.infer<typeof SIGNUP_SCHEMA>
 
 export type DetailsValues = z.infer<typeof DETAILS_SCHEMA>
-
-export type AddressValues = z.infer<typeof ADDRESS_SCHEMA>
 
 export interface PasswordRule {
   label: string
