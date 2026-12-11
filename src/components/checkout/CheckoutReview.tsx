@@ -1,25 +1,28 @@
 import { formatCurrency } from '../../lib/currency'
+import type { CartPricedLine } from '../../types'
+import { CheckoutLineList } from './CheckoutLineList'
 import styles from './CheckoutReview.module.css'
 
 export function CheckoutReview({
+  lines,
+  total,
   contact,
   shipTo,
-  payment,
+  delivery,
   giftNote,
-  total,
-  needsAge,
-  onPlaceOrder,
+  onContinue,
 }: {
+  lines: CartPricedLine[]
+  total: number
   contact: string
   shipTo: string
-  payment: string
+  delivery: string
   giftNote: string | null
-  total: number
-  needsAge: boolean
-  onPlaceOrder: () => void
+  onContinue: () => void
 }) {
   return (
     <div className={styles.stepForm}>
+      <CheckoutLineList lines={lines} />
       <dl className={styles.reviewRows}>
         <div>
           <dt className="mono label-muted">Contact</dt>
@@ -30,8 +33,8 @@ export function CheckoutReview({
           <dd>{shipTo}</dd>
         </div>
         <div>
-          <dt className="mono label-muted">Payment</dt>
-          <dd>{payment}</dd>
+          <dt className="mono label-muted">Delivery</dt>
+          <dd>{delivery}</dd>
         </div>
         {giftNote && (
           <div>
@@ -39,14 +42,13 @@ export function CheckoutReview({
             <dd>“{giftNote}”</dd>
           </div>
         )}
+        <div>
+          <dt className="mono label-muted">Total</dt>
+          <dd className={styles.total}>{formatCurrency(total, { cents: true })}</dd>
+        </div>
       </dl>
-      <p className={`label-muted ${styles.terms}`}>
-        By placing the order you agree to our terms of sale
-        {needsAge ? ' and confirm you are of legal drinking age in the destination country.' : '.'}
-      </p>
-      <button className={`btn btn-primary ${styles.placeBtn}`} onClick={onPlaceOrder}>
-        <span>Place order</span>
-        <span className="disp">{formatCurrency(total, { cents: true })}</span>
+      <button type="button" className="btn btn-primary btn-lg" onClick={onContinue}>
+        Continue to payment →
       </button>
     </div>
   )

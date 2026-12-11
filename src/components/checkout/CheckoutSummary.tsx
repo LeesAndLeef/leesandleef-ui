@@ -4,8 +4,8 @@ import { formatCurrency } from '../../lib/currency'
 import { CART_ROUTE } from '../../routes'
 import { COLORS } from '../../styles/colors'
 import type { CartPricedLine, CartTotals, ShipOption } from '../../types'
-import { ProductThumb } from '../product/ProductThumb'
 import { SummaryRow } from '../ui/SummaryRow'
+import { CheckoutLineList } from './CheckoutLineList'
 import styles from './CheckoutSummary.module.css'
 
 export function CheckoutSummary({
@@ -36,25 +36,7 @@ export function CheckoutSummary({
           </Link>
         )}
       </div>
-      <ul className={styles.boxLines}>
-        {lines.map((l) => (
-          <li key={l.key}>
-            <span className={`hatch ${styles.boxLineImg}`}>
-              <ProductThumb line={l} size="sm" />
-              <span className={`mono ${styles.boxLineQty}`}>{l.qty}</span>
-            </span>
-            <span className="stack" style={{ gap: 2, flexGrow: 1, minWidth: 0 }}>
-              <span style={{ fontWeight: 600, fontSize: 14, lineHeight: 1.3 }}>{l.name}</span>
-              <span className="label-muted" style={{ fontSize: 13 }}>
-                {l.meta}
-              </span>
-            </span>
-            <span className="num" style={{ fontSize: 14 }}>
-              {formatCurrency(l.total)}
-            </span>
-          </li>
-        ))}
-      </ul>
+      <CheckoutLineList lines={lines} />
       {!placed && (
         <div className="stack" style={{ fontSize: 15 }}>
           <SummaryRow variant="checkout" label="Subtotal" value={formatCurrency(totals.subtotal, { cents: true })} />

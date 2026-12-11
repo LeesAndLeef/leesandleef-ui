@@ -242,17 +242,6 @@ export interface CartLine {
   qty: number
 }
 
-export interface Order {
-  number: string
-  firstName: string
-  email: string
-  shipName: string
-  payName: string
-  total: number
-  ageCheck: boolean
-  lines: CartPricedLine[]
-}
-
 export interface GrowerMonth {
   name: string
   short: string
@@ -466,12 +455,12 @@ export interface AccountUpdate {
   address?: Address | null
 }
 
-export type PayMethod = 'card' | 'wallet' | 'bank'
+export type PayMethod = 'card' | 'wallet'
 
 export type OrderStatus = 'pending_payment' | 'awaiting_transfer' | 'paid' | 'shipped' | 'cancelled'
 
 export interface PlaceOrderInput {
-  details: { first: string; last: string; phone?: string; age: true; news?: boolean }
+  details: { first: string; last: string; phone?: string; age: boolean; news?: boolean }
   ship: ShipMethod
   address?: Address
   pay: PayMethod
@@ -498,10 +487,7 @@ export interface CustomerOrder {
   paidAt: string | null
 }
 
-export type PaymentInstructions =
-  | { method: 'stripe'; clientSecret: string }
-  | { method: 'bank'; beneficiary: string; iban: string; bic?: string; reference: string; amount: number }
-  | { method: 'none' }
+export type PaymentInstructions = { method: 'stripe'; clientSecret: string } | { method: 'none' }
 
 export interface PlacedOrder {
   order: CustomerOrder
