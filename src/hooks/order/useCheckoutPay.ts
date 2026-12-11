@@ -38,7 +38,9 @@ export function useCheckoutPay() {
     })
     if (error) throw paymentError(error.message)
     pending.current = null
-    const order = await OrderService.create().getOrder(placed.order.id)
+    const order = await OrderService.create()
+      .getOrder(placed.order.id)
+      .catch(() => placed.order)
     await Promise.all(
       [QUERY_KEYS.CART, QUERY_KEYS.ORDERS].map((queryKey) => queryClient.invalidateQueries({ queryKey })),
     )
