@@ -28,8 +28,8 @@ export function useCheckoutPay() {
     const key = JSON.stringify(input)
     const placed = pending.current?.key === key ? pending.current.placed : await placeOrder(input)
     if (placed.payment.method === 'none') return placed
-    if (!stripe || !elements) throw paymentError('Card payments aren’t available right now.')
     pending.current = { key, placed }
+    if (!stripe || !elements) throw paymentError('Card payments aren’t available right now.')
     const { error } = await stripe.confirmPayment({
       elements,
       clientSecret: placed.payment.clientSecret,

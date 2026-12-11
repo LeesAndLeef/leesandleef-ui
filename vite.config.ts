@@ -7,7 +7,6 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: {
-      allowedHosts: ['.trycloudflare.com'],
       proxy: { '/api': API_PROXY_TARGET, '/assets': API_PROXY_TARGET },
     },
   }
