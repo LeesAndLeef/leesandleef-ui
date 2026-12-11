@@ -3,40 +3,6 @@
   justify-content: space-between;
   align-items: baseline;
 }
-.boxLines {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--ink);
-}
-.boxLines li {
-  display: flex;
-  gap: 14px;
-  align-items: center;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--rule);
-}
-.boxLineImg {
-  position: relative;
-  width: 56px;
-  height: 76px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-}
-.boxLineQty {
-  position: absolute;
-  top: -8px;
-  right: -8px;
-  min-width: 22px;
-  height: 22px;
-  display: grid;
-  place-items: center;
-  background: var(--ink);
-  color: var(--paper);
-  font-size: 11px;
-  letter-spacing: 0;
-}
 .total {
   display: flex;
   flex-wrap: wrap;

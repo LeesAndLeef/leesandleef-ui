@@ -48,3 +48,13 @@
     margin-left: 0;
   }
 }
+.root.isPreloading {
+  position: relative;
+  overflow: clip;
+}
+.preload {
+  position: absolute;
+  inset: 0 0 auto;
+  opacity: 0;
+  pointer-events: none;
+}

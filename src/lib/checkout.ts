@@ -1,4 +1,4 @@
-import type { Account } from '../types'
+import type { Account, AddressValues, PlaceOrderInput, ShipMethod } from '../types'
 
 export const detailsFromAccount = (account: Account) => ({
   first: account.firstName,
@@ -19,3 +19,13 @@ export function addressFromAccount(account: Account, countries: string[]) {
     door: saved?.door ?? '',
   }
 }
+
+export const placeOrderInput = (
+  { first, last, phone, age, news }: PlaceOrderInput['details'],
+  ship: ShipMethod,
+  { door, ...address }: AddressValues,
+): Omit<PlaceOrderInput, 'pay'> => ({
+  details: { first, last, phone: phone || undefined, age, news },
+  ship,
+  address: ship === 'pick' ? undefined : { ...address, door: door || undefined },
+})
