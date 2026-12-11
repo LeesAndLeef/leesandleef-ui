@@ -1,23 +1,25 @@
 import { Link } from 'react-router-dom'
 import { formatCurrency } from '../../lib/currency'
 import { CLUB_ROUTE, HOME_ROUTE } from '../../routes'
-import { COLORS } from '../../styles/colors'
-import type { Order } from '../../types'
+import type { PlacedOrder } from '../../types'
 import styles from './CheckoutConfirmation.module.css'
 
-export function CheckoutConfirmation({ order }: { order: Order }) {
+export function CheckoutConfirmation({ order, ageCheck }: Pick<PlacedOrder, 'order'> & { ageCheck: boolean }) {
+  const steps = [
+    ['Today', 'Order confirmed'],
+    ['Friday', 'Packed by hand'],
+    ['+1 day', 'Tracking link emailed'],
+    ['2-5 days', ageCheck ? 'At your door, adult signature' : 'At your door'],
+  ]
+
   return (
-    <div className="stack" style={{ gap: 28 }}>
+    <div className={`stack ${styles.root}`}>
       <div className={`hatch on-dark ${styles.hero}`}>
         <div className={`block ${styles.b1}`} />
         <div className={`block ${styles.b2}`} />
-        <span className="mono" style={{ color: COLORS.sage, position: 'relative' }}>
-          Order {order.number}
-        </span>
-        <h2 className="disp" style={{ fontSize: 'clamp(40px, 5vw, 72px)', position: 'relative' }}>
-          Živjeli, {order.firstName}.
-        </h2>
-        <p style={{ fontSize: 18, lineHeight: 1.55, color: COLORS.bone, maxWidth: 560, position: 'relative' }}>
+        <span className={`mono ${styles.number}`}>Order {order.number}</span>
+        <h2 className={`disp ${styles.title}`}>Živjeli, {order.firstName}.</h2>
+        <p className={styles.lede}>
           Your wine is reserved and will be packed on Friday. A confirmation is on its way to {order.email}.
         </p>
         <dl className={`glass ${styles.facts}`}>
@@ -31,22 +33,15 @@ export function CheckoutConfirmation({ order }: { order: Order }) {
           </div>
           <div>
             <dt className="mono mono-sm">Total</dt>
-            <dd className="disp" style={{ fontSize: 24 }}>
-              {formatCurrency(order.total, { cents: true })}
-            </dd>
+            <dd className={`disp ${styles.total}`}>{formatCurrency(order.total, { cents: true })}</dd>
           </div>
         </dl>
       </div>
       <ol className={`cells ${styles.timeline}`}>
-        {[
-          ['Today', 'Order confirmed'],
-          ['Friday', 'Packed by hand'],
-          ['+1 day', 'Tracking link emailed'],
-          ['2-5 days', order.ageCheck ? 'At your door, adult signature' : 'At your door'],
-        ].map(([when, what]) => (
+        {steps.map(([when, what]) => (
           <li key={when}>
             <span className="mono">{when}</span>
-            <span style={{ fontWeight: 600 }}>{what}</span>
+            <span className={styles.what}>{what}</span>
           </li>
         ))}
       </ol>

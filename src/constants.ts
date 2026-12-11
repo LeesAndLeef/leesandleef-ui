@@ -26,6 +26,10 @@ export const FREQ_LABEL: Record<Freq, string> = { season: 'per season', month: '
 
 export const ASSETS_BASE_URL = import.meta.env.VITE_ASSETS_URL ?? ''
 
+export const STRIPE_PUBLISHABLE_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ?? ''
+
+export const STRIPE_MIN_AMOUNT_CENTS = 50
+
 export const QUERY_KEYS = {
   SITE: ['site'],
   WINES: ['wines'],
