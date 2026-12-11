@@ -1,5 +1,4 @@
-import type { AccountSectionId } from '../components/account/types'
-import type { Account } from '../types'
+import type { Account, AccountSectionId } from '../types'
 
 export const accountMenuMeta = (
   { address }: Pick<Account, 'address'>,
