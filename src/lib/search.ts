@@ -1,6 +1,5 @@
+import { plural } from './plural'
 import type { SearchResults } from './types'
-
-const plural = (count: number, noun: string) => `${count} ${noun}${count === 1 ? '' : 's'}`
 
 export function searchSummary({ wines, oils, growers }: SearchResults) {
   const parts = [

@@ -1,0 +1,53 @@
+.root {
+  border: 1px solid var(--ink);
+  background: var(--bone);
+}
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.bar::-webkit-details-marker {
+  display: none;
+}
+.title {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  min-width: 0;
+}
+.title :global(.disp) {
+  font-size: 20px;
+}
+.total {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.chevron {
+  transition: transform 0.2s ease;
+}
+.root[open] .chevron {
+  transform: rotate(180deg);
+}
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 0 16px 20px;
+}
+.edit {
+  align-self: flex-start;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
