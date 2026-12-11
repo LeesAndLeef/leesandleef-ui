@@ -1,0 +1,29 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.rows {
+  font-size: 15px;
+}
+.total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ink);
+}
+.total :global(.disp) {
+  min-width: 0;
+  font-size: 28px;
+  overflow-wrap: anywhere;
+}
+.totalLabel {
+  font-weight: 600;
+}
+.vat {
+  margin-top: -14px;
+  font-size: 10px;
+}

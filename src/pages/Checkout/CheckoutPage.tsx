@@ -12,6 +12,7 @@ import { CheckoutPayments } from '../../components/checkout/CheckoutPayments'
 import { CheckoutReview } from '../../components/checkout/CheckoutReview'
 import { CheckoutStep } from '../../components/checkout/CheckoutStep'
 import { CheckoutSummary } from '../../components/checkout/CheckoutSummary'
+import { CheckoutSummaryBar } from '../../components/checkout/CheckoutSummaryBar'
 import type { CheckoutDetails, PlacedCart } from '../../components/checkout/types'
 import { ErrorPage } from '../../components/layout/ErrorPage'
 import { FallbackPage } from '../../components/layout/FallbackPage'
@@ -32,7 +33,7 @@ export default function CheckoutPage() {
   const site = useSite()
   const countries = shipCountryNames(site)
   const [placed, setPlaced] = useState<PlacedOrder | null>(null)
-  const [placedCart, setPlacedCart] = useState<PlacedCart>({ lines: [], ageCheck: false })
+  const [placedCart, setPlacedCart] = useState<PlacedCart>({ lines: [], count: 0, ageCheck: false })
   const [step, setStep] = useState(1)
   const accountQuery = useRequireAccount()
   const [enteredDetails, setEnteredDetails] = useState<CheckoutDetails | null>(null)
@@ -58,6 +59,15 @@ export default function CheckoutPage() {
   const addressLine =
     ship === 'pick' ? null : `${address.street}, ${address.postcode} ${address.city}, ${address.country}`
   const shipPrice = curShip.price ? formatCurrency(curShip.price, { cents: true }) : 'Free'
+
+  const summary = {
+    placed: Boolean(placed),
+    totals,
+    promo: cart.promo,
+    delivery: curShip,
+    total: placed ? placed.order.total : total,
+  }
+  const summaryLines = placed ? placedCart.lines : lines
 
   function placeOrder(order: PlacedOrder) {
     setPlaced(order)
@@ -125,23 +135,17 @@ export default function CheckoutPage() {
                   input={placeOrderInput(details, ship, address)}
                   total={total}
                   needsAge={needsAge}
-                  onStart={() => setPlacedCart({ lines, ageCheck: needsAge })}
+                  onStart={() => setPlacedCart({ lines, count: totals.count, ageCheck: needsAge })}
                   onPlaced={placeOrder}
                 />
               </CheckoutStep>
             </CheckoutPayments>
           )
         }
-        summary={
-          <CheckoutSummary
-            lines={placed ? placedCart.lines : lines}
-            placed={Boolean(placed)}
-            totals={totals}
-            promo={cart.promo}
-            delivery={curShip}
-            total={placed ? placed.order.total : total}
-          />
+        compactSummary={
+          <CheckoutSummaryBar lines={summaryLines} count={placed ? placedCart.count : totals.count} {...summary} />
         }
+        summary={<CheckoutSummary lines={summaryLines} {...summary} />}
       />
     </PageLayout>
   )

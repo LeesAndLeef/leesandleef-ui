@@ -6,5 +6,6 @@ export type CheckoutDetails = z.infer<typeof CHECKOUT_DETAILS_SCHEMA>
 
 export interface PlacedCart {
   lines: CartPricedLine[]
+  count: number
   ageCheck: boolean
 }

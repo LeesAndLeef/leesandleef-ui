@@ -39,3 +39,26 @@
   gap: 0;
   padding-bottom: 72px;
 }
+
+.compactSummary {
+  margin-bottom: 28px;
+}
+
+.hasCompact {
+  container-type: inline-size;
+}
+
+@container (min-width: 1200px) {
+  .compactSummary {
+    display: none;
+  }
+}
+
+@container (max-width: 1199.98px) {
+  .main {
+    border-right: 0;
+  }
+  .summary {
+    display: none;
+  }
+}
