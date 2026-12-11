@@ -1,6 +1,6 @@
 import { twoDigits } from '../../lib/countdown'
+import type { AccountSectionId } from '../../types'
 import { ACCOUNT_SECTIONS } from './constants'
-import type { AccountSectionId } from './types'
 import styles from './AccountMenu.module.css'
 
 export function AccountMenu({

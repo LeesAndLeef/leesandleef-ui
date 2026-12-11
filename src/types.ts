@@ -455,6 +455,8 @@ export interface AccountUpdate {
   address?: Address | null
 }
 
+export type AccountSectionId = 'details' | 'address' | 'orders'
+
 export type PayMethod = 'card' | 'wallet'
 
 export type OrderStatus = 'pending_payment' | 'awaiting_transfer' | 'paid' | 'shipped' | 'cancelled'

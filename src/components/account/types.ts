@@ -1,4 +1,5 @@
 import type { z } from 'zod'
+import type { AccountSectionId } from '../../types'
 import type { DETAILS_SCHEMA, LOGIN_SCHEMA, SIGNUP_SCHEMA } from './constants'
 
 export type LoginValues = z.infer<typeof LOGIN_SCHEMA>
@@ -12,8 +13,6 @@ export interface PasswordRule {
   message: string
   pattern: RegExp
 }
-
-export type AccountSectionId = 'details' | 'address' | 'orders'
 
 export interface AccountSection {
   id: AccountSectionId
