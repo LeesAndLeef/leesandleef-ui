@@ -84,3 +84,9 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 }
 
 export const ORDER_THUMB_LIMIT = 4
+
+export const AUTH_ERROR_PARAM = 'authError'
+
+export const GOOGLE_AUTH_ERROR = 'google'
+
+export const GOOGLE_SIGN_IN_ERROR = 'Google sign-in didn’t work. Try again, or use your email and password.'

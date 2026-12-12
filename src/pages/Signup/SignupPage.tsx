@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { AccountSignedIn } from '../../components/account/AccountSignedIn'
 import { AuthPanel } from '../../components/account/AuthPanel'
 import { SIGNUP_PERKS } from '../../components/account/constants'
+import { GoogleSignIn } from '../../components/account/GoogleSignIn'
 import { SignupForm } from '../../components/account/SignupForm'
 import { useAccount } from '../../hooks/account/useAccount'
 import { useReturnAfterLogin } from '../../hooks/useReturnAfterLogin'
@@ -26,7 +27,11 @@ export default function SignupPage() {
         </>
       }
     >
-      {account ? <AccountSignedIn email={account.email} /> : <SignupForm onSignedUp={returnAfterLogin} />}
+      {account ? (
+        <AccountSignedIn email={account.email} />
+      ) : (
+        <SignupForm onSignedUp={returnAfterLogin} alternative={<GoogleSignIn label="Sign up with Google" />} />
+      )}
     </AuthPanel>
   )
 }

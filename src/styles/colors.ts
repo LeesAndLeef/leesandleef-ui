@@ -81,4 +81,8 @@ export const COLORS = {
   glassStraw: 'var(--glass-straw)',
   oilGreen: 'var(--oil-green)',
   oilGold: 'var(--oil-gold)',
+  googleBlue: 'var(--google-blue)',
+  googleGreen: 'var(--google-green)',
+  googleYellow: 'var(--google-yellow)',
+  googleRed: 'var(--google-red)',
 }

@@ -42,6 +42,7 @@ export const QUERY_KEYS = {
   CART: ['cart'],
   SHIPPING_OPTIONS: ['cart', 'shipping-options'],
   ACCOUNT: ['account'],
+  AUTH_PROVIDERS: ['auth', 'providers'],
   ORDERS: ['orders'],
 } as const
 
