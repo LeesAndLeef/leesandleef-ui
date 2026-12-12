@@ -1,5 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useId } from 'react'
+import { type ReactNode, useId } from 'react'
 import { useForm, useWatch } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { useSignup } from '../../hooks/auth/useSignup'
@@ -18,7 +18,7 @@ import { PasswordChecklist } from './PasswordChecklist'
 import type { SignupValues } from './types'
 import styles from './SignupForm.module.css'
 
-export function SignupForm({ onSignedUp }: { onSignedUp: () => void }) {
+export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void; alternative?: ReactNode }) {
   const rulesId = useId()
   const { mutate: subscribe } = useSubscribeNewsletter()
   const {
@@ -94,6 +94,7 @@ export function SignupForm({ onSignedUp }: { onSignedUp: () => void }) {
       <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
         {isPending ? 'Creating your account…' : 'Create account'}
       </button>
+      {alternative}
       <p className={styles.terms}>By creating an account you agree to our terms of sale and privacy policy.</p>
     </FormStack>
   )

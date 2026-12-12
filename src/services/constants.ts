@@ -20,6 +20,8 @@ export const API_ENDPOINTS = {
   AUTH_LOGIN: '/auth/login',
   AUTH_LOGOUT: '/auth/logout',
   AUTH_SESSION: '/auth/session',
+  AUTH_PROVIDERS: '/auth/providers',
+  AUTH_GOOGLE: '/auth/google',
   ACCOUNT: '/account',
   ORDERS: '/orders',
   NEWSLETTER: '/newsletter',

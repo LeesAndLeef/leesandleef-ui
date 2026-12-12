@@ -1,6 +1,6 @@
-import type { Account, LoginInput, SignupInput } from '../../types'
+import type { Account, AuthProviders, LoginInput, SignupInput } from '../../types'
 import { BaseService } from '../BaseService'
-import { API_ENDPOINTS } from '../constants'
+import { API_BASE_URL, API_ENDPOINTS } from '../constants'
 import { HttpClient } from '../HttpClient'
 import type { IHttpClient } from '../types'
 
@@ -31,6 +31,14 @@ export class AuthService extends BaseService<Account> {
   async getSession(signal?: AbortSignal) {
     const account = await this.httpClient.get<Account | null>(API_ENDPOINTS.AUTH_SESSION, { signal })
     return account && this.toModel(account)
+  }
+
+  getProviders(signal?: AbortSignal) {
+    return this.httpClient.get<AuthProviders>(API_ENDPOINTS.AUTH_PROVIDERS, { signal })
+  }
+
+  googleSignInUrl(returnTo: string) {
+    return `${API_BASE_URL}${API_ENDPOINTS.AUTH_GOOGLE}?${new URLSearchParams({ returnTo })}`
   }
 
   async logout() {

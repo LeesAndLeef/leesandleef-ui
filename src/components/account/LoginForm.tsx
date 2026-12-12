@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod'
+import type { ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { useLogin } from '../../hooks/auth/useLogin'
@@ -11,7 +12,7 @@ import { TextField } from '../ui/TextField'
 import { LOGIN_FIELDS, LOGIN_SCHEMA } from './constants'
 import type { LoginValues } from './types'
 
-export function LoginForm({ onLoggedIn }: { onLoggedIn: () => void }) {
+export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void; alternative?: ReactNode }) {
   const { mutate: login, isPending } = useLogin(onLoggedIn)
   const {
     register,
@@ -51,6 +52,7 @@ export function LoginForm({ onLoggedIn }: { onLoggedIn: () => void }) {
       <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
         {isPending ? 'Logging in…' : 'Log in'}
       </button>
+      {alternative}
     </FormStack>
   )
 }

@@ -455,6 +455,10 @@ export interface AccountUpdate {
   address?: Address | null
 }
 
+export interface AuthProviders {
+  google: boolean
+}
+
 export type AccountSectionId = 'details' | 'address' | 'orders'
 
 export type PayMethod = 'card' | 'wallet'

@@ -1,7 +1,13 @@
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { AccountSignedIn } from '../../components/account/AccountSignedIn'
 import { AuthPanel } from '../../components/account/AuthPanel'
-import { LOGIN_PERKS } from '../../components/account/constants'
+import {
+  AUTH_ERROR_PARAM,
+  GOOGLE_AUTH_ERROR,
+  GOOGLE_SIGN_IN_ERROR,
+  LOGIN_PERKS,
+} from '../../components/account/constants'
+import { GoogleSignIn } from '../../components/account/GoogleSignIn'
 import { LoginForm } from '../../components/account/LoginForm'
 import { useAccount } from '../../hooks/account/useAccount'
 import { useReturnAfterLogin } from '../../hooks/useReturnAfterLogin'
@@ -10,6 +16,8 @@ import { SIGNUP_ROUTE } from '../../routes'
 export default function LoginPage() {
   const account = useAccount().data
   const returnAfterLogin = useReturnAfterLogin()
+  const [searchParams] = useSearchParams()
+  const googleFailed = searchParams.get(AUTH_ERROR_PARAM) === GOOGLE_AUTH_ERROR
 
   return (
     <AuthPanel
@@ -26,7 +34,16 @@ export default function LoginPage() {
       }
       footerNote="No account needed to browse. You’ll need one to check out."
     >
-      {account ? <AccountSignedIn email={account.email} /> : <LoginForm onLoggedIn={returnAfterLogin} />}
+      {account ? (
+        <AccountSignedIn email={account.email} />
+      ) : (
+        <LoginForm
+          onLoggedIn={returnAfterLogin}
+          alternative={
+            <GoogleSignIn label="Log in with Google" error={googleFailed ? GOOGLE_SIGN_IN_ERROR : undefined} />
+          }
+        />
+      )}
     </AuthPanel>
   )
 }
