@@ -1,12 +1,13 @@
 import { useNavigate } from 'react-router-dom'
-import { ACCOUNT_ROUTE } from '../routes'
 import { useReturnTo } from '../state/useReturnTo'
+import { useReturnPath } from './useReturnPath'
 
 export function useReturnAfterLogin() {
   const navigate = useNavigate()
-  const { path, clear } = useReturnTo()
+  const path = useReturnPath()
+  const clear = useReturnTo((state) => state.clear)
   return () => {
     clear()
-    navigate(path ?? ACCOUNT_ROUTE, { replace: true })
+    navigate(path, { replace: true })
   }
 }

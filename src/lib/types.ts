@@ -46,3 +46,5 @@ export interface Turnstile {
   reset: (widgetId: string) => void
   remove: (widgetId: string) => void
 }
+
+export type AuthError = 'google' | 'google_password'

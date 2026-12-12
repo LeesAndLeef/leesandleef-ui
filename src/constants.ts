@@ -48,6 +48,10 @@ export const QUERY_KEYS = {
   ORDERS: ['orders'],
 } as const
 
+export const RETURN_TO_PARAM = 'returnTo'
+
+export const AUTH_ERROR_PARAM = 'authError'
+
 export const REQUIRED_MESSAGE = 'This field is required.'
 
 export const NAME_MAX_LENGTH = 50

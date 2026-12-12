@@ -12,11 +12,11 @@ export function GoogleSignIn({ label, error }: { label: string; error?: string }
   return (
     <div className={styles.root}>
       <p className={`mono label-muted ${styles.divider}`}>or</p>
-      <FormError message={error} />
       <a href={href} className="btn btn-outline btn-lg">
         <GoogleLogo />
         {label}
       </a>
+      <FormError message={error} />
     </div>
   )
 }
