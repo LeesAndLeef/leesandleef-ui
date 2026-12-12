@@ -8,6 +8,7 @@ export function CheckoutStep({
   summary,
   onEdit,
   last,
+  preload,
   children,
 }: {
   n: number
@@ -16,25 +17,32 @@ export function CheckoutStep({
   summary?: string
   onEdit?: () => void
   last?: boolean
+  preload?: boolean
   children: ReactNode
 }) {
   const open = step === n
   const done = step > n
   return (
-    <div className={`${styles.root} ${last ? styles.isLast : ''}`}>
+    <div className={`${styles.root} ${last ? styles.isLast : ''} ${preload && !open ? styles.isPreloading : ''}`}>
       <div className={styles.head}>
         <h2>
           <span className={`disp ${styles.badge} ${open ? styles.isOpen : done ? styles.isDone : ''}`}>0{n}</span>
           {title}
         </h2>
         {done && onEdit && (
-          <button className="text-btn" onClick={onEdit} aria-label={`Edit ${title.toLowerCase()}`}>
+          <button type="button" className="text-btn" onClick={onEdit} aria-label={`Edit ${title.toLowerCase()}`}>
             Edit
           </button>
         )}
       </div>
       {done && summary && <p className={styles.summary}>{summary}</p>}
-      {open && children}
+      {preload ? (
+        <div className={open ? undefined : styles.preload} inert={!open} aria-hidden={!open || undefined}>
+          {children}
+        </div>
+      ) : (
+        open && children
+      )}
     </div>
   )
 }

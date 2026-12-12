@@ -1,0 +1,40 @@
+.root {
+  border-bottom: 1px solid var(--ink);
+}
+.inner {
+  padding-top: 40px;
+  padding-bottom: 44px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+}
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.title {
+  margin: 0;
+  font-size: clamp(48px, 7vw, 104px);
+  overflow-wrap: anywhere;
+}
+.email {
+  color: var(--muted);
+  text-transform: none;
+  letter-spacing: 0.04em;
+  font-size: 13px;
+}
+.stats {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  min-width: min(480px, 100%);
+}
+.count {
+  font-size: 28px;
+}

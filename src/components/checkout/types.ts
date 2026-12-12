@@ -1,18 +1,11 @@
-export type Pay = 'card' | 'wallet' | 'bank'
+import type { z } from 'zod'
+import type { CartPricedLine } from '../../types'
+import type { CHECKOUT_DETAILS_SCHEMA } from './constants'
 
-export interface CheckoutDetails {
-  first: string
-  last: string
-  email: string
-  phone: string
-  age: boolean
-  news: boolean
-}
+export type CheckoutDetails = z.infer<typeof CHECKOUT_DETAILS_SCHEMA>
 
-export interface CheckoutAddress {
-  street: string
-  postcode: string
-  city: string
-  country: string
-  door: string
+export interface PlacedCart {
+  lines: CartPricedLine[]
+  count: number
+  ageCheck: boolean
 }

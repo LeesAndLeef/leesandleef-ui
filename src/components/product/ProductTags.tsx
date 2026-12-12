@@ -1,5 +1,7 @@
-export function ProductTags({ tags }: { tags: string[] }) {
-  if (tags.length === 0) return null
+import styles from './ProductTags.module.css'
+
+export function ProductTags({ tags, notice }: { tags: string[]; notice?: string }) {
+  if (tags.length === 0 && !notice) return null
   return (
     <div className="chip-row">
       {tags.map((t) => (
@@ -7,6 +9,7 @@ export function ProductTags({ tags }: { tags: string[] }) {
           {t}
         </span>
       ))}
+      {notice && <span className={`tag ${styles.notice}`}>{notice}</span>}
     </div>
   )
 }

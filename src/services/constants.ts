@@ -19,6 +19,9 @@ export const API_ENDPOINTS = {
   AUTH_SIGNUP: '/auth/signup',
   AUTH_LOGIN: '/auth/login',
   AUTH_LOGOUT: '/auth/logout',
+  AUTH_SESSION: '/auth/session',
+  AUTH_PROVIDERS: '/auth/providers',
+  AUTH_GOOGLE: '/auth/google',
   ACCOUNT: '/account',
   ORDERS: '/orders',
   NEWSLETTER: '/newsletter',
@@ -33,5 +36,7 @@ export const API_SEGMENTS = {
 export const HTTP_STATUS = {
   NETWORK_ERROR: 0,
   UNAUTHORIZED: 401,
+  PAYMENT_FAILED: 402,
+  CONFLICT: 409,
   SERVER_ERROR: 500,
 } as const

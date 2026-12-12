@@ -1,3 +1,27 @@
+.root {
+  gap: 28px;
+}
+.number {
+  color: var(--sage);
+  position: relative;
+}
+.title {
+  font-size: clamp(40px, 5vw, 72px);
+  position: relative;
+}
+.lede {
+  font-size: 18px;
+  line-height: 1.55;
+  color: var(--bone);
+  max-width: 560px;
+  position: relative;
+}
+.total {
+  font-size: 24px;
+}
+.what {
+  font-weight: 600;
+}
 .hero {
   position: relative;
   overflow: hidden;

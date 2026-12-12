@@ -1,9 +1,12 @@
+import { zodResolver } from '@hookform/resolvers/zod'
+import { useForm } from 'react-hook-form'
+import { ADDRESS_SCHEMA, FORM_MODE, PICKUP_ADDRESS_SCHEMA } from '../../constants'
 import { formatCurrency } from '../../lib/currency'
-import { submitHandler } from '../../lib/submitHandler'
-import type { ShipMethod, ShipOption } from '../../types'
-import { CheckoutFieldGrid } from './CheckoutFieldGrid'
+import type { AddressValues, ShipMethod, ShipOption } from '../../types'
+import { FieldGrid } from '../ui/FieldGrid'
+import { SelectField } from '../ui/SelectField'
+import { TextField } from '../ui/TextField'
 import { CheckoutForm } from './CheckoutForm'
-import type { CheckoutAddress } from './types'
 import styles from './CheckoutDeliveryForm.module.css'
 
 export function CheckoutDeliveryForm({
@@ -12,100 +15,74 @@ export function CheckoutDeliveryForm({
   ship,
   onShipChange,
   address,
-  onAddressChange,
   onContinue,
 }: {
   ships: ShipOption[]
   countries: string[]
   ship: ShipMethod
   onShipChange: (ship: ShipMethod) => void
-  address: CheckoutAddress
-  onAddressChange: (address: CheckoutAddress) => void
-  onContinue: () => void
+  address: AddressValues
+  onContinue: (address: AddressValues) => void
 }) {
+  const pickup = ship === 'pick'
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AddressValues>({
+    mode: FORM_MODE,
+    resolver: zodResolver(pickup ? PICKUP_ADDRESS_SCHEMA : ADDRESS_SCHEMA),
+    defaultValues: address,
+  })
+
   return (
-    <CheckoutForm onSubmit={submitHandler(onContinue)}>
+    <CheckoutForm noValidate onSubmit={handleSubmit(onContinue)}>
       <fieldset>
-        <legend className="mono label-muted" style={{ marginBottom: 12 }}>
-          Delivery method
-        </legend>
+        <legend className={`mono label-muted ${styles.legend}`}>Delivery method</legend>
         {ships.map((s) => (
           <label key={s.id} className={`${styles.shipOption} ${ship === s.id ? styles.isSelected : ''}`}>
             <input type="radio" name="ship" checked={ship === s.id} onChange={() => onShipChange(s.id)} />
-            <span className="stack" style={{ gap: 4, flexGrow: 1 }}>
-              <span style={{ fontWeight: 600, fontSize: 16 }}>{s.name}</span>
-              <span className="label-muted" style={{ fontSize: 14 }}>
-                {s.desc}
-              </span>
+            <span className={`stack ${styles.shipText}`}>
+              <span className={styles.shipName}>{s.name}</span>
+              <span className={`label-muted ${styles.shipDesc}`}>{s.desc}</span>
             </span>
-            <span className="disp" style={{ fontSize: 20 }}>
-              {s.price ? formatCurrency(s.price) : 'Free'}
-            </span>
+            <span className={`disp ${styles.shipPrice}`}>{s.price ? formatCurrency(s.price) : 'Free'}</span>
           </label>
         ))}
       </fieldset>
-      {ship !== 'pick' && (
-        <CheckoutFieldGrid>
-          <label className="fld" style={{ gridColumn: '1 / -1' }}>
-            Street and number
-            <input
-              className="input"
-              required
-              autoComplete="street-address"
-              value={address.street}
-              onChange={(e) => onAddressChange({ ...address, street: e.target.value })}
-            />
-          </label>
-          <label className="fld">
-            Postcode
-            <input
-              className="input"
-              required
-              autoComplete="postal-code"
-              value={address.postcode}
-              onChange={(e) => onAddressChange({ ...address, postcode: e.target.value })}
-            />
-          </label>
-          <label className="fld">
-            City
-            <input
-              className="input"
-              required
-              autoComplete="address-level2"
-              value={address.city}
-              onChange={(e) => onAddressChange({ ...address, city: e.target.value })}
-            />
-          </label>
-          <label className="fld">
-            Country
-            <select
-              className="input"
-              autoComplete="country-name"
-              value={address.country}
-              onChange={(e) => onAddressChange({ ...address, country: e.target.value })}
-            >
-              {countries.map((c) => (
-                <option key={c}>{c}</option>
-              ))}
-            </select>
-          </label>
-          <label className="fld">
-            <span>
-              Floor / door code <span className="hint">Optional</span>
-            </span>
-            <input
-              className="input"
-              value={address.door}
-              onChange={(e) => onAddressChange({ ...address, door: e.target.value })}
-            />
-          </label>
-        </CheckoutFieldGrid>
+      {!pickup && (
+        <FieldGrid>
+          <TextField
+            label="Street and number"
+            autoComplete="street-address"
+            error={errors.street?.message}
+            wide
+            {...register('street')}
+          />
+          <TextField
+            label="Postcode"
+            autoComplete="postal-code"
+            error={errors.postcode?.message}
+            {...register('postcode')}
+          />
+          <TextField label="City" autoComplete="address-level2" error={errors.city?.message} {...register('city')} />
+          <SelectField
+            label="Country"
+            autoComplete="country-name"
+            options={countries}
+            error={errors.country?.message}
+            {...register('country')}
+          />
+          <TextField label="Floor / door code" hint="· optional" error={errors.door?.message} {...register('door')} />
+        </FieldGrid>
       )}
       <div className={styles.noteRow}>
         <span className="mono label-wine">Heat</span>
         <span>If it's above 28 °C on your packing day, we hold the box and email you. Wine hates hot vans.</span>
       </div>
-      <button className="btn btn-primary btn-lg">Continue to payment →</button>
+      <button type="submit" className="btn btn-primary btn-lg">
+        Continue to payment →
+      </button>
     </CheckoutForm>
   )
 }

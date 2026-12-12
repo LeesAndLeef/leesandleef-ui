@@ -1,3 +1,5 @@
+import { z } from 'zod'
+import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
 
 export const DEFAULT_CURRENCY = 'EUR'
@@ -24,6 +26,10 @@ export const FREQ_LABEL: Record<Freq, string> = { season: 'per season', month: '
 
 export const ASSETS_BASE_URL = import.meta.env.VITE_ASSETS_URL ?? ''
 
+export const STRIPE_PUBLISHABLE_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ?? ''
+
+export const STRIPE_MIN_AMOUNT_CENTS = 50
+
 export const QUERY_KEYS = {
   SITE: ['site'],
   WINES: ['wines'],
@@ -36,5 +42,66 @@ export const QUERY_KEYS = {
   CART: ['cart'],
   SHIPPING_OPTIONS: ['cart', 'shipping-options'],
   ACCOUNT: ['account'],
+  AUTH_PROVIDERS: ['auth', 'providers'],
   ORDERS: ['orders'],
 } as const
+
+export const REQUIRED_MESSAGE = 'This field is required.'
+
+export const NAME_MAX_LENGTH = 50
+
+export const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
+
+export const NAME_PATTERN_MESSAGE = 'Use letters, spaces, hyphens and apostrophes only.'
+
+const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
+const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
+
+export const EMAIL_SCHEMA = z
+  .string()
+  .trim()
+  .min(1, 'Enter your email address.')
+  .max(254, maxLengthMessage(254))
+  .pipe(z.email('Enter a valid email address.'))
+
+export const PERSON_NAME_SCHEMA = z
+  .string()
+  .trim()
+  .min(1, REQUIRED_MESSAGE)
+  .max(NAME_MAX_LENGTH, maxLengthMessage(NAME_MAX_LENGTH))
+  .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE)
+
+export const PHONE_SCHEMA = z
+  .string()
+  .trim()
+  .refine(
+    (phone) => phone === '' || PHONE_PATTERN.test(phone),
+    'Use 6 to 20 digits, spaces or dashes, with an optional + first.',
+  )
+
+export const FORM_MODE = 'onTouched'
+
+export const ADDRESS_SCHEMA = z.object({
+  street: z.string().trim().min(1, REQUIRED_MESSAGE).max(200, maxLengthMessage(200)),
+  postcode: z
+    .string()
+    .trim()
+    .min(1, REQUIRED_MESSAGE)
+    .regex(POSTCODE_PATTERN, 'Use 3 to 10 letters, digits, spaces or dashes.'),
+  city: z
+    .string()
+    .trim()
+    .min(1, REQUIRED_MESSAGE)
+    .max(85, maxLengthMessage(85))
+    .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE),
+  country: z.string().min(1, REQUIRED_MESSAGE),
+  door: z.string().trim().max(200, maxLengthMessage(200)),
+})
+
+export const PICKUP_ADDRESS_SCHEMA = z.object({
+  street: z.string(),
+  postcode: z.string(),
+  city: z.string(),
+  country: z.string(),
+  door: z.string(),
+})

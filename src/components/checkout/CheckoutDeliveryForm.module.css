@@ -28,3 +28,20 @@
   font-size: 14px;
   line-height: 1.5;
 }
+.legend {
+  margin-bottom: 12px;
+}
+.shipText {
+  gap: 4px;
+  flex-grow: 1;
+}
+.shipName {
+  font-weight: 600;
+  font-size: 16px;
+}
+.shipDesc {
+  font-size: 14px;
+}
+.shipPrice {
+  font-size: 20px;
+}

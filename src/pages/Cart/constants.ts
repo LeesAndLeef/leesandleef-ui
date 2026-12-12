@@ -4,4 +4,4 @@ export const CART_PROMISES = [
   'Corked or broken? Replaced from a photo',
 ]
 
-export const CART_PAY_METHODS = ['Card', 'Apple Pay', 'Google Pay', 'Bank transfer']
+export const CART_PAY_METHODS = ['Card', 'Apple Pay', 'Google Pay']

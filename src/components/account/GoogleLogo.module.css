@@ -1,0 +1,17 @@
+.root {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+}
+.red {
+  fill: var(--google-red);
+}
+.blue {
+  fill: var(--google-blue);
+}
+.yellow {
+  fill: var(--google-yellow);
+}
+.green {
+  fill: var(--google-green);
+}

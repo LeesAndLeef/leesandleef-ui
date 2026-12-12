@@ -22,6 +22,7 @@ Routes:
 | `/journal/:slug` | Field note articles |
 | `/search?q=` | Search across wines, oils and growers |
 | `/club`, `/quiz`, `/cart`, `/checkout` | Club, taste quiz, cart, four-step checkout |
+| `/login`, `/signup`, `/account` | Log in, create an account, account details and delivery address |
 
 ## The design
 
@@ -75,7 +76,6 @@ Then check the result in a browser:
 Keep these in mind and raise them when your work touches them:
 - Biome's recommended lint rules are off; turning them on reports about 176 issues, mostly `type="button"` missing on buttons, SVGs without titles, and array-index keys.
 - Checkout isn't connected to the API yet: `placeOrder` in `src/pages/Checkout/CheckoutPage.tsx` fakes the order. `usePlaceOrder()` exists, checkout needs a logged-in account, and card payments need Stripe's Payment Element with the returned `clientSecret`.
-- There are no login, signup or account pages yet, although `useLogin()`, `useSignup()`, `useLogout()` and `useAccount()` exist.
 - `README.md` is out of date on routes and pictures.
 
 ## Report

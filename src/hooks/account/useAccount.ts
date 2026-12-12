@@ -1,5 +1,5 @@
 import { QUERY_KEYS } from '../../constants'
-import { AccountService } from '../../services/account/AccountService'
+import { AuthService } from '../../services/auth/AuthService'
 import { useGetData } from '../useGetData'
 
-export const useAccount = () => useGetData(QUERY_KEYS.ACCOUNT, (signal) => AccountService.create().getAccount(signal))
+export const useAccount = () => useGetData(QUERY_KEYS.ACCOUNT, (signal) => AuthService.create().getSession(signal))

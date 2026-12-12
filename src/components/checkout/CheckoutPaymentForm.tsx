@@ -1,79 +1,91 @@
-import { submitHandler } from '../../lib/submitHandler'
+import { PaymentElement, useElements } from '@stripe/react-stripe-js'
+import { useRef, useState } from 'react'
+import { useCheckoutPay } from '../../hooks/order/useCheckoutPay'
+import { useFollowHeight } from '../../hooks/useFollowHeight'
+import { formatCurrency } from '../../lib/currency'
+import { payMethodFromStripe, stripePromise } from '../../lib/stripe'
+import type { PayMethod, PlacedOrder, PlaceOrderInput } from '../../types'
+import { FormError } from '../ui/FormError'
+import { CheckoutExpressPay } from './CheckoutExpressPay'
 import { CheckoutForm } from './CheckoutForm'
-import { PAY_NAMES } from './constants'
-import type { Pay } from './types'
+import { CheckoutPaymentLoader } from './CheckoutPaymentLoader'
 import styles from './CheckoutPaymentForm.module.css'
 
 export function CheckoutPaymentForm({
-  pay,
-  onPayChange,
-  onContinue,
+  input,
+  total,
+  needsAge,
+  onStart,
+  onPlaced,
 }: {
-  pay: Pay
-  onPayChange: (pay: Pay) => void
-  onContinue: () => void
+  input: Omit<PlaceOrderInput, 'pay'>
+  total: number
+  needsAge: boolean
+  onStart: () => void
+  onPlaced: (placed: PlacedOrder) => void
 }) {
+  const elements = useElements()
+  const { mutate: pay, isPending: paying, error, reset } = useCheckoutPay()
+  const [method, setMethod] = useState<PayMethod>('card')
+  const [cardReady, setCardReady] = useState(false)
+  const [walletsReady, setWalletsReady] = useState(false)
+  const loading = Boolean(stripePromise) && !(elements && cardReady && walletsReady)
+  const boxRef = useRef<HTMLDivElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+  useFollowHeight(boxRef, contentRef)
+
+  function placeAndPay(payWith: PayMethod, onFailed?: () => void) {
+    onStart()
+    pay({ ...input, pay: payWith }, { onSuccess: onPlaced, onError: onFailed })
+  }
+
   return (
-    <CheckoutForm onSubmit={submitHandler(onContinue)}>
-      <div role="radiogroup" aria-label="Payment method" className={styles.payTabs}>
-        {(Object.keys(PAY_NAMES) as Pay[]).map((p) => (
-          <button key={p} type="button" role="radio" aria-checked={pay === p} onClick={() => onPayChange(p)}>
-            {PAY_NAMES[p]}
-          </button>
-        ))}
-      </div>
-      {pay === 'card' && (
-        <>
-          <div className={`hatch-w ${styles.cardPanel}`}>
-            <div className={`block ${styles.cardPanelB}`} />
-            <div className={`glass ${styles.cardFields}`}>
-              <label className="fld" style={{ gridColumn: '1 / -1' }}>
-                Card number
-                <input
-                  className="input"
-                  inputMode="numeric"
-                  autoComplete="cc-number"
-                  placeholder="0000 0000 0000 0000"
-                />
-              </label>
-              <label className="fld">
-                Expiry
-                <input className="input" autoComplete="cc-exp" placeholder="MM / YY" />
-              </label>
-              <label className="fld">
-                CVC
-                <input className="input" inputMode="numeric" autoComplete="cc-csc" placeholder="123" />
-              </label>
-              <label className="fld" style={{ gridColumn: '1 / -1' }}>
-                Name on card
-                <input className="input" autoComplete="cc-name" />
-              </label>
+    <CheckoutForm
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault()
+        placeAndPay(method)
+      }}
+    >
+      <div ref={boxRef} className={styles.payment} aria-busy={loading}>
+        <div ref={contentRef} className={styles.paymentContent}>
+          <div className={loading ? `${styles.methods} ${styles.concealed}` : styles.methods}>
+            {elements && <CheckoutExpressPay onReady={() => setWalletsReady(true)} onConfirm={placeAndPay} />}
+            <div className={`hatch-w ${styles.cardPanel}`}>
+              <div className={`block ${styles.cardPanelB}`} />
+              <div className={styles.cardFields}>
+                {elements ? (
+                  <PaymentElement
+                    onReady={() => setCardReady(true)}
+                    onLoadError={() => setCardReady(true)}
+                    onChange={({ value }) => {
+                      reset()
+                      setMethod(payMethodFromStripe(value.type))
+                    }}
+                  />
+                ) : (
+                  !stripePromise && (
+                    <p className={styles.unavailable}>Stripe isn’t set up: VITE_STRIPE_PUBLISHABLE_KEY is empty.</p>
+                  )
+                )}
+              </div>
             </div>
           </div>
-          <span className="mono mono-sm label-muted">
-            Encrypted and processed by our payment provider — we never see or store your card number.
-          </span>
-        </>
-      )}
-      {pay === 'wallet' && (
-        <div className={styles.payNote}>
-          <span>You'll confirm with your device on the next step. No card details are stored by us.</span>
-          <span className="mono label-muted">Apple Pay · Google Pay · on supported devices and browsers</span>
+          {loading && <CheckoutPaymentLoader />}
         </div>
-      )}
-      {pay === 'bank' && (
-        <div className={styles.payNote}>
-          <span>
-            We reserve your bottles for 5 days. IBAN and reference arrive by email; the order ships after payment
-            clears.
-          </span>
-          <span className="mono label-muted">Use your order number as the payment reference</span>
-        </div>
-      )}
-      <label className="check">
-        <input type="checkbox" defaultChecked /> Billing address same as delivery
-      </label>
-      <button className="btn btn-primary btn-lg">Review order →</button>
+      </div>
+      <span className="mono mono-sm label-muted">
+        Card, Apple Pay and Google Pay through Stripe — we never see or store your card number.
+      </span>
+      <p className={`label-muted ${styles.terms}`}>
+        By paying you agree to our terms of sale
+        {needsAge ? ' and confirm you are of legal drinking age in the destination country.' : '.'}
+      </p>
+      <FormError message={error?.message} />
+      <button type="submit" className={`btn btn-primary ${styles.payBtn}`} disabled={paying || loading}>
+        <span>{paying ? 'Paying…' : 'Pay now'}</span>
+        <span className="disp">{formatCurrency(total, { cents: true })}</span>
+      </button>
     </CheckoutForm>
   )
 }

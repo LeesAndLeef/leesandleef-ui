@@ -1,3 +1,6 @@
+import type { z } from 'zod'
+import type { ADDRESS_SCHEMA } from './constants'
+
 export type WineFilterType = 'Red' | 'White' | 'Orange' | 'Rosé' | 'Sparkling'
 export type WineType = WineFilterType | 'Dessert'
 export type WineSort = 'newest' | 'price-asc' | 'price-desc' | 'left'
@@ -239,16 +242,6 @@ export interface CartLine {
   qty: number
 }
 
-export interface Order {
-  number: string
-  firstName: string
-  email: string
-  shipName: string
-  payName: string
-  total: number
-  lines: CartPricedLine[]
-}
-
 export interface GrowerMonth {
   name: string
   short: string
@@ -393,6 +386,7 @@ export interface CartTotals {
   goodsAfter: number
   shipping: number
   total: number
+  ageCheck: boolean
 }
 
 export interface Cart {
@@ -461,12 +455,18 @@ export interface AccountUpdate {
   address?: Address | null
 }
 
-export type PayMethod = 'card' | 'wallet' | 'bank'
+export interface AuthProviders {
+  google: boolean
+}
+
+export type AccountSectionId = 'details' | 'address' | 'orders'
+
+export type PayMethod = 'card' | 'wallet'
 
 export type OrderStatus = 'pending_payment' | 'awaiting_transfer' | 'paid' | 'shipped' | 'cancelled'
 
 export interface PlaceOrderInput {
-  details: { first: string; last: string; phone?: string; age: true; news?: boolean }
+  details: { first: string; last: string; phone?: string; age: boolean; news?: boolean }
   ship: ShipMethod
   address?: Address
   pay: PayMethod
@@ -493,10 +493,7 @@ export interface CustomerOrder {
   paidAt: string | null
 }
 
-export type PaymentInstructions =
-  | { method: 'stripe'; clientSecret: string }
-  | { method: 'bank'; beneficiary: string; iban: string; bic?: string; reference: string; amount: number }
-  | { method: 'none' }
+export type PaymentInstructions = { method: 'stripe'; clientSecret: string } | { method: 'none' }
 
 export interface PlacedOrder {
   order: CustomerOrder
@@ -569,3 +566,7 @@ export interface OilList {
   oils: Oil[]
   meta: OilListMeta
 }
+
+export type SaveState = 'dirty' | 'saved' | 'clean'
+
+export type AddressValues = z.infer<typeof ADDRESS_SCHEMA>

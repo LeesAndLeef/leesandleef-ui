@@ -1,0 +1,30 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.root {
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--bone);
+  font-size: 13px;
+  line-height: 1.4;
+  cursor: pointer;
+}
+.invalid {
+  outline: 2px solid var(--wine);
+}
+.box {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+  flex-shrink: 0;
+  accent-color: var(--wine);
+}
+.error {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--wine);
+}

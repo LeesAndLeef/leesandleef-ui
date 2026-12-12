@@ -79,3 +79,20 @@
 .cartBtn.isCurrent :global(.mono) {
   background: var(--ink);
 }
+
+.accountLink {
+  height: 44px;
+  padding: 0 16px;
+  background: var(--wine);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+}
+.accountLink:hover {
+  background: var(--wine-800);
+  color: var(--paper);
+}

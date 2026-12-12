@@ -1,8 +1,9 @@
 import { type FormEvent, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { useAccount } from '../../hooks/account/useAccount'
 import { useCart } from '../../hooks/cart/useCart'
 import { isNavActive } from '../../lib/nav'
-import { CART_ROUTE, SEARCH_ROUTE } from '../../routes'
+import { ACCOUNT_ROUTE, CART_ROUTE, LOGIN_ROUTE, SEARCH_ROUTE } from '../../routes'
 import { NAV_LINKS } from './constants'
 import { HeaderBar } from './HeaderBar'
 import { Logo } from './Logo'
@@ -12,6 +13,8 @@ export function Header() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
   const count = useCart().data?.totals.count ?? 0
+  const account = useAccount().data
+  const accountRoute = account ? ACCOUNT_ROUTE : LOGIN_ROUTE
   const [searchOpen, setSearchOpen] = useState(false)
   const [query, setQuery] = useState('')
 
@@ -85,6 +88,25 @@ export function Header() {
           aria-label={`Cart, ${count} item${count === 1 ? '' : 's'}`}
         >
           Cart <span className="mono">{count}</span>
+        </Link>
+        <Link
+          to={accountRoute}
+          className={styles.accountLink}
+          aria-current={pathname === accountRoute ? 'page' : undefined}
+        >
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            aria-hidden="true"
+          >
+            <rect x="8" y="3" width="8" height="8" />
+            <path d="M4 21v-5h16v5" />
+          </svg>
+          {account ? 'Account' : 'Log in'}
         </Link>
       </div>
     </HeaderBar>

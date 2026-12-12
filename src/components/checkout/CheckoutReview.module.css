@@ -22,12 +22,6 @@
   margin: 0;
   padding: 14px 0;
 }
-.placeBtn {
-  min-height: 64px;
-  max-width: 480px;
-  justify-content: space-between;
-  font-size: 16px;
-}
-.placeBtn :global(.disp) {
-  font-size: 24px;
+.total {
+  font-weight: 600;
 }
