@@ -10,6 +10,35 @@ cp .env.example .env   # optional: VITE_API_URL (default /api/v1), VITE_ASSETS_U
 yarn dev               # Vite proxies /api to the API, so the cart and session cookies work
 ```
 
+## Human check (Cloudflare Turnstile)
+
+Login and signup check that the visitor is a person with [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), which is free. Cloudflare's box sits above the submit button and checks the visitor as soon as the form opens: most people see "Verifying…" turn into "Success!", and those Cloudflare is unsure about are asked to tick "Verify you are human". The button stays disabled until Cloudflare approves. On submit the form sends Cloudflare's token to the API as `turnstileToken`, then asks the box for a fresh one, since each token works once.
+
+The browser alone can't stop bots, because a bot can call the API without opening the page. The API must verify each token with Cloudflare using the secret key and refuse the login or signup when it fails: until it does, a missing or fake token still gets through.
+
+To turn it on, create a widget in the Cloudflare dashboard (Turnstile → Add widget, Managed mode, hostname `localhost` plus the production host) and put its keys in:
+
+| Key        | Where                                                         |
+| ---------- | ------------------------------------------------------------- |
+| Site key   | this app's `.env` as `VITE_TURNSTILE_SITE_KEY` (public)       |
+| Secret key | the API's `.env` as `TURNSTILE_SECRET_KEY`, never in this app |
+
+Without `VITE_TURNSTILE_SITE_KEY` there is no check and the forms work as before.
+
+To try each outcome, swap in one of Cloudflare's test keys, keeping the site key and the secret key a matching pair: the test site keys produce a dummy token that only the test secret keys accept, so a test site key with your real secret gets a 403 on every login. Vite restarts when `.env` changes; restart the API after changing its `.env`.
+
+| `VITE_TURNSTILE_SITE_KEY` (here) | `TURNSTILE_SECRET_KEY` (API)          | What happens                                                                     |
+| -------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
+| `1x00000000000000000000AA`       | `1x0000000000000000000000000000000AA` | "Success!" and the button turns on: login works                                  |
+| `3x00000000000000000000FF`       | `1x0000000000000000000000000000000AA` | the button turns on once you tick "Verify you are human"                         |
+| `2x00000000000000000000AB`       | any                                   | "Verification failed": the button stays off                                      |
+| `1x00000000000000000000AA`       | `2x0000000000000000000000000000000AA` | "Success!", but the API refuses the token: "We couldn't confirm you're a person" |
+| `1x00000000000000000000AA`       | `3x0000000000000000000000000000000AA` | the API reports the token as already used, with the same message                 |
+
+Never deploy the test keys: they let everyone through.
+
+With a real key you can see it work in DevTools → Network: logging in calls `challenges.cloudflare.com`, and the `login` request's payload carries a `turnstileToken`. The widget's Analytics page in the Cloudflare dashboard counts the checks.
+
 ## Routes
 
 | Path             | Page                                  |

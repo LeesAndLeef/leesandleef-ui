@@ -31,3 +31,18 @@ export interface WineFilterInput {
   so2: So2
   extras: WineExtra[]
 }
+
+export interface TurnstileOptions {
+  sitekey: string
+  size: 'normal' | 'compact' | 'flexible'
+  theme: 'light' | 'dark' | 'auto'
+  callback: (token: string) => void
+  'expired-callback': () => void
+  'error-callback': () => void
+}
+
+export interface Turnstile {
+  render: (container: HTMLElement, options: TurnstileOptions) => string
+  reset: (widgetId: string) => void
+  remove: (widgetId: string) => void
+}

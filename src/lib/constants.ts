@@ -45,3 +45,7 @@ export const SO2_FILTERS: Record<So2, Pick<WineFilters, 'maxSo2' | 'so2Added'>> 
   '10': { maxSo2: 10 },
   zero: { so2Added: false },
 }
+
+export const TURNSTILE_MIN_FLEXIBLE_WIDTH = 300
+
+export const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
