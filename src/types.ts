@@ -440,6 +440,7 @@ export interface Account {
 export interface LoginInput {
   email: string
   password: string
+  turnstileToken?: string
 }
 
 export interface SignupInput extends LoginInput {

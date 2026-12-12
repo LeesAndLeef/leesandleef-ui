@@ -3,10 +3,12 @@ import type { ReactNode } from 'react'
 import { useForm } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { useLogin } from '../../hooks/auth/useLogin'
+import { useHumanCheck } from '../../hooks/useHumanCheck'
 import { setApiErrors } from '../../lib/forms'
 import { FieldGrid } from '../ui/FieldGrid'
 import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
+import { HumanCheck } from '../ui/HumanCheck'
 import { PasswordField } from '../ui/PasswordField'
 import { TextField } from '../ui/TextField'
 import { LOGIN_FIELDS, LOGIN_SCHEMA } from './constants'
@@ -14,6 +16,7 @@ import type { LoginValues } from './types'
 
 export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void; alternative?: ReactNode }) {
   const { mutate: login, isPending } = useLogin(onLoggedIn)
+  const { container: humanCheckRef, passed: isHuman, takeToken } = useHumanCheck()
   const {
     register,
     handleSubmit,
@@ -26,7 +29,10 @@ export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void;
   })
 
   const submit = handleSubmit((values) =>
-    login(values, { onError: (error) => setApiErrors(error, setError, LOGIN_FIELDS) }),
+    login(
+      { ...values, turnstileToken: takeToken() },
+      { onError: (error) => setApiErrors(error, setError, LOGIN_FIELDS) },
+    ),
   )
 
   return (
@@ -49,7 +55,8 @@ export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void;
           {...register('password')}
         />
       </FieldGrid>
-      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
+      <HumanCheck ref={humanCheckRef} />
+      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending || !isHuman}>
         {isPending ? 'Logging in…' : 'Log in'}
       </button>
       {alternative}

@@ -28,6 +28,8 @@ export const ASSETS_BASE_URL = import.meta.env.VITE_ASSETS_URL ?? ''
 
 export const STRIPE_PUBLISHABLE_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ?? ''
 
+export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
+
 export const STRIPE_MIN_AMOUNT_CENTS = 50
 
 export const QUERY_KEYS = {

@@ -4,6 +4,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { useSignup } from '../../hooks/auth/useSignup'
 import { useSubscribeNewsletter } from '../../hooks/newsletter/useSubscribeNewsletter'
+import { useHumanCheck } from '../../hooks/useHumanCheck'
 import { setApiErrors } from '../../lib/forms'
 import { HTTP_STATUS } from '../../services/constants'
 import type { Account } from '../../types'
@@ -11,6 +12,7 @@ import { CheckField } from '../ui/CheckField'
 import { FieldGrid } from '../ui/FieldGrid'
 import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
+import { HumanCheck } from '../ui/HumanCheck'
 import { PasswordField } from '../ui/PasswordField'
 import { TextField } from '../ui/TextField'
 import { SIGNUP_FIELDS, SIGNUP_SCHEMA } from './constants'
@@ -21,6 +23,7 @@ import styles from './SignupForm.module.css'
 export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void; alternative?: ReactNode }) {
   const rulesId = useId()
   const { mutate: subscribe } = useSubscribeNewsletter()
+  const { container: humanCheckRef, passed: isHuman, takeToken } = useHumanCheck()
   const {
     register,
     control,
@@ -44,7 +47,7 @@ export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void
 
   const submit = handleSubmit(({ firstName, lastName, email, password }) =>
     signup(
-      { firstName, lastName, email, password },
+      { firstName, lastName, email, password, turnstileToken: takeToken() },
       {
         onError: (error) =>
           error.status === HTTP_STATUS.CONFLICT
@@ -91,7 +94,8 @@ export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void
       <CheckField {...register('news')}>
         <strong>Send me one email per release.</strong> Optional, unsubscribe any time.
       </CheckField>
-      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending}>
+      <HumanCheck ref={humanCheckRef} />
+      <button type="submit" className="btn btn-primary btn-lg" disabled={isPending || !isHuman}>
         {isPending ? 'Creating your account…' : 'Create account'}
       </button>
       {alternative}
