@@ -1,5 +1,6 @@
 import { COLORS } from '../styles/colors'
 import type { LabelCopy, OilLevel, So2, WineFilters, WineType } from '../types'
+import type { AuthError } from './types'
 
 export const OIL_BACK_LABEL_TITLE = 'Extra virgin olive oil · Croatia'
 
@@ -49,3 +50,8 @@ export const SO2_FILTERS: Record<So2, Pick<WineFilters, 'maxSo2' | 'so2Added'>> 
 export const TURNSTILE_MIN_FLEXIBLE_WIDTH = 300
 
 export const TURNSTILE_SCRIPT_URL = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+
+export const AUTH_ERROR_MESSAGES: Record<AuthError, string> = {
+  google: 'Google sign-in didn’t work. Try again, or use your email and password.',
+  google_password: 'This email already has an account with a password. Log in with your email and password.',
+}
