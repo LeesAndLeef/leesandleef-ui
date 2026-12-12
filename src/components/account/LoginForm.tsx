@@ -16,7 +16,13 @@ import type { LoginValues } from './types'
 
 export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void; alternative?: ReactNode }) {
   const { mutate: login, isPending } = useLogin(onLoggedIn)
-  const { container: humanCheckRef, passed: isHuman, takeToken } = useHumanCheck()
+  const {
+    container: humanCheckRef,
+    passed: isHuman,
+    failed: humanCheckFailed,
+    retry: retryHumanCheck,
+    takeToken,
+  } = useHumanCheck()
   const {
     register,
     handleSubmit,
@@ -55,7 +61,7 @@ export function LoginForm({ onLoggedIn, alternative }: { onLoggedIn: () => void;
           {...register('password')}
         />
       </FieldGrid>
-      <HumanCheck ref={humanCheckRef} />
+      <HumanCheck ref={humanCheckRef} failed={humanCheckFailed} onRetry={retryHumanCheck} />
       <button type="submit" className="btn btn-primary btn-lg" disabled={isPending || !isHuman}>
         {isPending ? 'Logging in…' : 'Log in'}
       </button>

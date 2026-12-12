@@ -23,7 +23,13 @@ import styles from './SignupForm.module.css'
 export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void; alternative?: ReactNode }) {
   const rulesId = useId()
   const { mutate: subscribe } = useSubscribeNewsletter()
-  const { container: humanCheckRef, passed: isHuman, takeToken } = useHumanCheck()
+  const {
+    container: humanCheckRef,
+    passed: isHuman,
+    failed: humanCheckFailed,
+    retry: retryHumanCheck,
+    takeToken,
+  } = useHumanCheck()
   const {
     register,
     control,
@@ -94,7 +100,7 @@ export function SignupForm({ onSignedUp, alternative }: { onSignedUp: () => void
       <CheckField {...register('news')}>
         <strong>Send me one email per release.</strong> Optional, unsubscribe any time.
       </CheckField>
-      <HumanCheck ref={humanCheckRef} />
+      <HumanCheck ref={humanCheckRef} failed={humanCheckFailed} onRetry={retryHumanCheck} />
       <button type="submit" className="btn btn-primary btn-lg" disabled={isPending || !isHuman}>
         {isPending ? 'Creating your account…' : 'Create account'}
       </button>

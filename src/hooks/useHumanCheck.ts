@@ -6,6 +6,8 @@ export function useHumanCheck() {
   const container = useRef<HTMLDivElement>(null)
   const widgetId = useRef<string | null>(null)
   const [token, setToken] = useState<string | null>(null)
+  const [failed, setFailed] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     const element = container.current
@@ -18,13 +20,15 @@ export function useHumanCheck() {
         renderedId = renderTurnstile(turnstile, element, TURNSTILE_SITE_KEY, setToken)
         widgetId.current = renderedId
       })
-      .catch(() => undefined)
+      .catch(() => {
+        if (!unmounted) setFailed(true)
+      })
     return () => {
       unmounted = true
       if (renderedId) window.turnstile?.remove(renderedId)
       widgetId.current = null
     }
-  }, [])
+  }, [attempt])
 
   function takeToken() {
     if (!token) return undefined
@@ -33,5 +37,10 @@ export function useHumanCheck() {
     return token
   }
 
-  return { container, passed: !TURNSTILE_SITE_KEY || token !== null, takeToken }
+  function retry() {
+    setFailed(false)
+    setAttempt((count) => count + 1)
+  }
+
+  return { container, passed: !TURNSTILE_SITE_KEY || token !== null, failed, retry, takeToken }
 }
