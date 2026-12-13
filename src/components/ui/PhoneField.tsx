@@ -1,6 +1,6 @@
 import { type ChangeEvent, type FocusEvent, useState } from 'react'
 import { DEFAULT_PHONE_COUNTRY } from '../../constants'
-import { examplePhone, formatPhone, joinPhone, phoneTooLong, readPhone, splitPhone } from '../../lib/phone'
+import { acceptsPhoneInput, examplePhone, formatPhone, joinPhone, splitPhone } from '../../lib/phone'
 import { PhoneCountryPicker } from './PhoneCountryPicker'
 import { TextField } from './TextField'
 import type { PhoneFieldProps } from './types'
@@ -36,13 +36,13 @@ export function PhoneField({
 
   function type(event: ChangeEvent<HTMLInputElement>) {
     const { value: text, selectionStart } = event.target
-    if (phoneTooLong(country, text)) return
-    const next = readPhone(country, text)
-    update(next.country, selectionStart === text.length ? next.national : text)
+    if (!acceptsPhoneInput(country, text)) return
+    update(country, selectionStart === text.length ? formatPhone(country, text) : text)
   }
 
   function leave(event: FocusEvent<HTMLInputElement>) {
-    update(country, formatPhone(country, national))
+    const spaced = formatPhone(country, national)
+    if (spaced !== national) update(country, spaced)
     onBlur?.(event)
   }
 

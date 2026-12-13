@@ -4,6 +4,7 @@ import {
   getCountries,
   getCountryCallingCode,
   getExampleNumber,
+  parseIncompletePhoneNumber,
   parsePhoneNumberFromString,
   validatePhoneNumberLength,
 } from 'libphonenumber-js'
@@ -45,17 +46,12 @@ export function formatPhone(country: CountryCode, text: string) {
   return number ? afterDialCode(country, new AsYouType().input(`${dialPrefix(country)}${number}`)) : ''
 }
 
-export function readPhone(country: CountryCode, text: string) {
-  if (!text.trim().startsWith('+')) return { country, national: formatPhone(country, text) }
-  const formatter = new AsYouType()
-  const typed = formatter.input(text)
-  const detected = formatter.getCountry()
-  const number = formatter.getNumber()?.nationalNumber ?? ''
-  return detected ? { country: detected, national: formatPhone(detected, number) } : { country, national: typed }
+export function acceptsPhoneInput(country: CountryCode, text: string) {
+  if (text.includes('+')) return false
+  const length = validatePhoneNumberLength(text, country)
+  if (length === 'TOO_LONG') return false
+  return length !== 'NOT_A_NUMBER' || parseIncompletePhoneNumber(text) === text.trim()
 }
-
-export const phoneTooLong = (country: CountryCode, national: string) =>
-  validatePhoneNumberLength(national, country) === 'TOO_LONG'
 
 export function splitPhone(value: string, fallback: CountryCode) {
   const parsed = value ? parsePhoneNumberFromString(value, fallback) : undefined

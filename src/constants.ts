@@ -79,6 +79,14 @@ export const PERSON_NAME_SCHEMA = z
   .max(NAME_MAX_LENGTH, maxLengthMessage(NAME_MAX_LENGTH))
   .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE)
 
+export const PHONE_SCHEMA = z
+  .string()
+  .trim()
+  .refine(
+    async (phone) => phone === '' || (await import('libphonenumber-js')).isPossiblePhoneNumber(phone),
+    'Enter the full number for the country you picked.',
+  )
+
 export const FORM_MODE = 'onTouched'
 
 export const ADDRESS_SCHEMA = z.object({

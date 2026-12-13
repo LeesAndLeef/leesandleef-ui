@@ -1,7 +1,6 @@
 import type { StripeExpressCheckoutElementOptions } from '@stripe/stripe-js'
 import { z } from 'zod'
-import { EMAIL_SCHEMA, PERSON_NAME_SCHEMA } from '../../constants'
-import { PHONE_SCHEMA } from '../ui/constants'
+import { EMAIL_SCHEMA, PERSON_NAME_SCHEMA, PHONE_SCHEMA } from '../../constants'
 
 export const STEP_LABELS = ['Details', 'Delivery', 'Review', 'Payment']
 
