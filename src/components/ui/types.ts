@@ -1,5 +1,6 @@
 import type { CountryCode } from 'libphonenumber-js'
 import type { ComponentProps, ReactNode } from 'react'
+import type { PhoneCountry } from '../../lib/types'
 
 interface FieldText {
   label: string
@@ -35,4 +36,13 @@ export type PhoneFieldProps = Omit<TextFieldProps, 'value' | 'onChange' | 'type'
 export interface PhoneCountryPickerProps {
   country: CountryCode
   onSelect: (country: CountryCode) => void
+}
+
+export interface PhoneCountryOptionProps {
+  id: string
+  country: PhoneCountry
+  active: boolean
+  selected: boolean
+  onChoose: () => void
+  onHover: () => void
 }

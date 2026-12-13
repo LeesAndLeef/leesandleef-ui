@@ -1,21 +1,7 @@
-import type { PhoneCountry } from '../../lib/types'
+import type { PhoneCountryOptionProps } from './types'
 import styles from './PhoneCountryOption.module.css'
 
-export function PhoneCountryOption({
-  id,
-  country,
-  active,
-  selected,
-  onChoose,
-  onHover,
-}: {
-  id: string
-  country: PhoneCountry
-  active: boolean
-  selected: boolean
-  onChoose: () => void
-  onHover: () => void
-}) {
+export function PhoneCountryOption({ id, country, active, selected, onChoose, onHover }: PhoneCountryOptionProps) {
   return (
     <li
       id={id}
