@@ -1,5 +1,6 @@
 import { type FormEvent, useState } from 'react'
 import type { GrowerProfile } from '../../types'
+import { Select } from '../ui/Select'
 import styles from './GrowerVisit.module.css'
 
 export function GrowerVisit({ visit, label }: { visit: NonNullable<GrowerProfile['visit']>; label: string }) {
@@ -56,11 +57,11 @@ export function GrowerVisit({ visit, label }: { visit: NonNullable<GrowerProfile
               </label>
               <label className="fld">
                 Guests
-                <select className="input" name="guests" defaultValue="2">
+                <Select name="guests" defaultValue="2">
                   {[2, 3, 4, 5, 6].map((n) => (
                     <option key={n}>{n}</option>
                   ))}
-                </select>
+                </Select>
               </label>
             </div>
             <label className="fld">

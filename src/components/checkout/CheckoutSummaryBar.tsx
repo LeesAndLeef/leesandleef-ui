@@ -4,6 +4,7 @@ import { formatCurrency } from '../../lib/currency'
 import { plural } from '../../lib/plural'
 import { CART_ROUTE } from '../../routes'
 import type { CartPricedLine } from '../../types'
+import { ChevronIcon } from '../ui/ChevronIcon'
 import { CheckoutLineList } from './CheckoutLineList'
 import { CheckoutSummaryTotals } from './CheckoutSummaryTotals'
 import styles from './CheckoutSummaryBar.module.css'
@@ -21,8 +22,8 @@ export function CheckoutSummaryBar({
           <span className="mono label-muted">{plural(count, 'item')}</span>
         </span>
         <span className={`num ${styles.total}`}>{formatCurrency(totals.total, { cents: true })}</span>
-        <span className={styles.chevron} aria-hidden="true">
-          ▾
+        <span className={styles.chevron}>
+          <ChevronIcon />
         </span>
       </summary>
       <div className={styles.body}>

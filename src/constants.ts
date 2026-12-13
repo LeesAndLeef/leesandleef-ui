@@ -1,3 +1,4 @@
+import type { CountryCode } from 'libphonenumber-js'
 import { z } from 'zod'
 import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
@@ -48,6 +49,8 @@ export const QUERY_KEYS = {
   ORDERS: ['orders'],
 } as const
 
+export const DEFAULT_PHONE_COUNTRY: CountryCode = 'HR'
+
 export const RETURN_TO_PARAM = 'returnTo'
 
 export const AUTH_ERROR_PARAM = 'authError'
@@ -61,7 +64,6 @@ export const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
 export const NAME_PATTERN_MESSAGE = 'Use letters, spaces, hyphens and apostrophes only.'
 
 const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
-const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
 
 export const EMAIL_SCHEMA = z
   .string()
@@ -81,8 +83,8 @@ export const PHONE_SCHEMA = z
   .string()
   .trim()
   .refine(
-    (phone) => phone === '' || PHONE_PATTERN.test(phone),
-    'Use 6 to 20 digits, spaces or dashes, with an optional + first.',
+    async (phone) => phone === '' || (await import('libphonenumber-js')).isPossiblePhoneNumber(phone),
+    'Enter the full number for the country you picked.',
   )
 
 export const FORM_MODE = 'onTouched'

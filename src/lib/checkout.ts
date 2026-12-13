@@ -1,10 +1,12 @@
+import { DEFAULT_PHONE_COUNTRY } from '../constants'
 import type { Account, AddressValues, PlaceOrderInput, ShipMethod } from '../types'
+import { normalizePhone } from './phone'
 
 export const detailsFromAccount = (account: Account) => ({
   first: account.firstName,
   last: account.lastName,
   email: account.email,
-  phone: account.phone ?? '',
+  phone: normalizePhone(account.phone, DEFAULT_PHONE_COUNTRY),
   age: false,
   news: false,
 })

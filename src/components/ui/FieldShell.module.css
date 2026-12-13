@@ -22,3 +22,13 @@
   display: flex;
   align-items: center;
 }
+.start {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  height: var(--field-height, 48px);
+  display: flex;
+  align-items: center;
+}

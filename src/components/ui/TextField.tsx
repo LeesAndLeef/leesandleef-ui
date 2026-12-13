@@ -8,6 +8,7 @@ export function TextField({
   hint,
   error,
   wide,
+  start,
   end,
   id,
   className,
@@ -17,7 +18,7 @@ export function TextField({
   const errorId = `${useId()}-error`
   const describedByIds = [error && errorId, describedBy].filter(Boolean).join(' ')
   return (
-    <FieldShell label={label} hint={hint} error={error} errorId={errorId} wide={wide} end={end}>
+    <FieldShell label={label} hint={hint} error={error} errorId={errorId} wide={wide} start={start} end={end}>
       <input
         className={className ? `input ${styles.control} ${className}` : `input ${styles.control}`}
         id={id}

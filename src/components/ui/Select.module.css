@@ -1,0 +1,55 @@
+.root {
+  position: relative;
+  display: grid;
+}
+.select {
+  appearance: none;
+  width: 100%;
+  padding-right: 40px;
+  cursor: pointer;
+}
+.icon {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  translate: 0 -50%;
+  color: var(--ink);
+  pointer-events: none;
+}
+
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+  .select {
+    display: flex;
+    align-items: center;
+  }
+  .select::picker-icon {
+    display: none;
+  }
+  .select::picker(select) {
+    max-height: 200px;
+    margin-block: 4px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .select option {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  .select option::checkmark {
+    display: none;
+  }
+  .select option:hover,
+  .select option:focus-visible {
+    outline: none;
+    background: var(--bone);
+  }
+  .select option:checked {
+    font-weight: 600;
+  }
+}
