@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
 import { Controller, useForm } from 'react-hook-form'
-import { FORM_MODE } from '../../constants'
+import { DEFAULT_PHONE_COUNTRY, FORM_MODE } from '../../constants'
 import { useUpdateAccount } from '../../hooks/account/useUpdateAccount'
 import { saveState, setApiErrors } from '../../lib/forms'
+import { normalizePhone } from '../../lib/phone'
 import type { Account } from '../../types'
 import { FieldGrid } from '../ui/FieldGrid'
 import { FormError } from '../ui/FormError'
@@ -33,7 +34,11 @@ export function AccountDetailsForm({
   } = useForm<DetailsValues>({
     mode: FORM_MODE,
     resolver: zodResolver(DETAILS_SCHEMA),
-    defaultValues: { firstName: account.firstName, lastName: account.lastName, phone: account.phone ?? '' },
+    defaultValues: {
+      firstName: account.firstName,
+      lastName: account.lastName,
+      phone: normalizePhone(account.phone, DEFAULT_PHONE_COUNTRY),
+    },
   })
 
   const submit = handleSubmit((values) => {

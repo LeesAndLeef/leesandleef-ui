@@ -57,6 +57,12 @@ export function splitPhone(value: string, fallback: CountryCode) {
     : { country: fallback, national: value }
 }
 
+export function normalizePhone(value: string | null, fallback: CountryCode) {
+  if (!value) return ''
+  const parsed = parsePhoneNumberFromString(value, fallback)
+  return parsed?.isPossible() ? parsed.formatInternational() : value
+}
+
 export function joinPhone(country: CountryCode, national: string) {
   const number = national.trim()
   if (!number) return ''

@@ -17,11 +17,21 @@ export function PhoneField({
   const [initial] = useState(() => splitPhone(value, defaultCountry))
   const [country, setCountry] = useState(initial.country)
   const [national, setNational] = useState(initial.national)
+  const [shown, setShown] = useState(value)
+
+  if (value !== shown) {
+    const next = splitPhone(value, country)
+    setShown(value)
+    setCountry(next.country)
+    setNational(next.national)
+  }
 
   function update(nextCountry: typeof country, nextNational: string) {
+    const joined = joinPhone(nextCountry, nextNational)
     setCountry(nextCountry)
     setNational(nextNational)
-    onChange(joinPhone(nextCountry, nextNational))
+    setShown(joined)
+    onChange(joined)
   }
 
   function type(event: ChangeEvent<HTMLInputElement>) {
