@@ -1,4 +1,4 @@
-import type { CountryCode } from 'libphonenumber-js'
+import type { CountryCode } from 'libphonenumber-js/max'
 import { z } from 'zod'
 import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
@@ -64,7 +64,6 @@ export const NAME_PATTERN = /^\p{L}[\p{L}\p{M}' ’.-]*$/u
 export const NAME_PATTERN_MESSAGE = 'Use letters, spaces, hyphens and apostrophes only.'
 
 const POSTCODE_PATTERN = /^[\p{L}\d -]{3,10}$/u
-const PHONE_PATTERN = /^\+?[\d ()-]{6,20}$/
 
 export const EMAIL_SCHEMA = z
   .string()
@@ -79,14 +78,6 @@ export const PERSON_NAME_SCHEMA = z
   .min(1, REQUIRED_MESSAGE)
   .max(NAME_MAX_LENGTH, maxLengthMessage(NAME_MAX_LENGTH))
   .regex(NAME_PATTERN, NAME_PATTERN_MESSAGE)
-
-export const PHONE_SCHEMA = z
-  .string()
-  .trim()
-  .refine(
-    (phone) => phone === '' || PHONE_PATTERN.test(phone),
-    'Use 6 to 20 digits, spaces or dashes, with an optional + first.',
-  )
 
 export const FORM_MODE = 'onTouched'
 

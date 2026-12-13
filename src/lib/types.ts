@@ -1,4 +1,4 @@
-import type { CountryCode } from 'libphonenumber-js'
+import type { CountryCode } from 'libphonenumber-js/max'
 import type { Grower, Oil, So2, Wine, WineExtra } from '../types'
 
 export interface SearchResults {
@@ -71,3 +71,5 @@ export interface PhoneEdit {
   value: string
   caret: number
 }
+
+export type PhoneRead = { country: CountryCode; digits: string } | { country: CountryCode; typed: string }

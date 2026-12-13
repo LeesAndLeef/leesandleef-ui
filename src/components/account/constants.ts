@@ -1,6 +1,7 @@
 import { z } from 'zod'
-import { ADDRESS_SCHEMA, EMAIL_SCHEMA, PERSON_NAME_SCHEMA, PHONE_SCHEMA } from '../../constants'
+import { ADDRESS_SCHEMA, EMAIL_SCHEMA, PERSON_NAME_SCHEMA } from '../../constants'
 import type { OrderStatus, SaveState } from '../../types'
+import { PHONE_SCHEMA } from '../ui/constants'
 import type { AccountSection, PasswordRule } from './types'
 
 export const PASSWORD_MIN_LENGTH = 8

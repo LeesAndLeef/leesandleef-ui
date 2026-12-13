@@ -33,6 +33,7 @@ export function PhoneField({
       forward: event.nativeEvent instanceof InputEvent && event.nativeEvent.inputType === 'deleteContentForward',
     })
     flushSync(() => update(edit.country, edit.value))
+    input.value = edit.value
     input.setSelectionRange(edit.caret, edit.caret)
   }
 
