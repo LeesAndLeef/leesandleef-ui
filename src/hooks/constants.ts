@@ -1,0 +1,1 @@
+export const COUNTRY_POPOVER_HEIGHT = 260

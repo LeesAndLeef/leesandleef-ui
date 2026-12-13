@@ -1,3 +1,4 @@
+import type { CountryCode } from 'libphonenumber-js'
 import { z } from 'zod'
 import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
@@ -47,6 +48,8 @@ export const QUERY_KEYS = {
   AUTH_PROVIDERS: ['auth', 'providers'],
   ORDERS: ['orders'],
 } as const
+
+export const DEFAULT_PHONE_COUNTRY: CountryCode = 'HR'
 
 export const RETURN_TO_PARAM = 'returnTo'
 

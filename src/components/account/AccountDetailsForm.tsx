@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useState } from 'react'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { useUpdateAccount } from '../../hooks/account/useUpdateAccount'
 import { saveState, setApiErrors } from '../../lib/forms'
@@ -8,6 +8,7 @@ import type { Account } from '../../types'
 import { FieldGrid } from '../ui/FieldGrid'
 import { FormError } from '../ui/FormError'
 import { FormStack } from '../ui/FormStack'
+import { PhoneField } from '../ui/PhoneField'
 import { TextField } from '../ui/TextField'
 import { AccountPanelHead } from './AccountPanelHead'
 import { DETAILS_FIELDS, DETAILS_SCHEMA } from './constants'
@@ -24,6 +25,7 @@ export function AccountDetailsForm({
   const [saved, setSaved] = useState(false)
   const {
     register,
+    control,
     handleSubmit,
     setError,
     reset,
@@ -70,14 +72,12 @@ export function AccountDetailsForm({
           {...register('lastName')}
         />
         <TextField label="Email" hint="· used to log in" type="email" value={account.email} disabled readOnly />
-        <TextField
-          label="Phone"
-          hint="· for the courier only"
-          type="tel"
-          autoComplete="tel"
-          placeholder="+385 …"
-          error={errors.phone?.message}
-          {...register('phone')}
+        <Controller
+          name="phone"
+          control={control}
+          render={({ field }) => (
+            <PhoneField label="Phone" hint="· for the courier only" error={errors.phone?.message} {...field} />
+          )}
         />
       </FieldGrid>
       <div className={styles.actions}>

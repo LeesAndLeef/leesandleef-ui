@@ -1,8 +1,9 @@
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useForm } from 'react-hook-form'
+import { Controller, useForm } from 'react-hook-form'
 import { FORM_MODE } from '../../constants'
 import { CheckField } from '../ui/CheckField'
 import { FieldGrid } from '../ui/FieldGrid'
+import { PhoneField } from '../ui/PhoneField'
 import { TextField } from '../ui/TextField'
 import { CheckoutForm } from './CheckoutForm'
 import { ADULT_CHECKOUT_DETAILS_SCHEMA, CHECKOUT_DETAILS_SCHEMA } from './constants'
@@ -20,6 +21,7 @@ export function CheckoutDetailsForm({
 }) {
   const {
     register,
+    control,
     handleSubmit,
     formState: { errors },
   } = useForm<CheckoutDetails>({
@@ -40,14 +42,12 @@ export function CheckoutDetailsForm({
           error={errors.email?.message}
           {...register('email')}
         />
-        <TextField
-          label="Phone"
-          hint="For the courier only"
-          type="tel"
-          placeholder="+385 …"
-          autoComplete="tel"
-          error={errors.phone?.message}
-          {...register('phone')}
+        <Controller
+          name="phone"
+          control={control}
+          render={({ field }) => (
+            <PhoneField label="Phone" hint="· for the courier only" error={errors.phone?.message} {...field} />
+          )}
         />
       </FieldGrid>
       {needsAge ? (

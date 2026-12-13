@@ -29,6 +29,7 @@
   white-space: nowrap;
 }
 .chevron {
+  display: flex;
   transition: transform 0.2s ease;
 }
 .root[open] .chevron {

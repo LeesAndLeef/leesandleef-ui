@@ -1,4 +1,5 @@
 import type { WineLayout, WineSort } from '../../types'
+import { Select } from '../ui/Select'
 import styles from './WineResultsTools.module.css'
 
 export function WineResultsTools({
@@ -17,12 +18,12 @@ export function WineResultsTools({
       <label htmlFor="sort" className="mono label-muted">
         Sort
       </label>
-      <select id="sort" className="input" value={sort} onChange={(e) => onSortChange(e.target.value as WineSort)}>
+      <Select id="sort" className={styles.sort} value={sort} onChange={(e) => onSortChange(e.target.value as WineSort)}>
         <option value="newest">Newest release</option>
         <option value="price-asc">Price, low to high</option>
         <option value="price-desc">Price, high to low</option>
         <option value="left">Fewest bottles left</option>
-      </select>
+      </Select>
       <div role="group" aria-label="View" className={styles.viewToggle}>
         <button aria-label="Grid view" aria-pressed={view === 'grid'} onClick={() => onViewChange('grid')}>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

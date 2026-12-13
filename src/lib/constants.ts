@@ -55,3 +55,7 @@ export const AUTH_ERROR_MESSAGES: Record<AuthError, string> = {
   google: 'Google sign-in didn’t work. Try again, or use your email and password.',
   google_password: 'This email already has an account with a password. Log in with your email and password.',
 }
+
+export const REGIONAL_INDICATOR_OFFSET = 0x1f1e6 - 'A'.charCodeAt(0)
+
+export const PHONE_SIGNIFICANT_CHAR = /[\d+]/

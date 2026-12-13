@@ -1,3 +1,4 @@
+import type { CountryCode } from 'libphonenumber-js'
 import type { Grower, Oil, So2, Wine, WineExtra } from '../types'
 
 export interface SearchResults {
@@ -48,3 +49,25 @@ export interface Turnstile {
 }
 
 export type AuthError = 'google' | 'google_password'
+
+export interface PhoneCountry {
+  code: CountryCode
+  dialCode: string
+  name: string
+  flag: string
+}
+
+export type PopoverPlacement = 'above' | 'below'
+
+export interface PhoneInput {
+  previous: string
+  value: string
+  caret: number
+  forward: boolean
+}
+
+export interface PhoneEdit {
+  country: CountryCode
+  value: string
+  caret: number
+}

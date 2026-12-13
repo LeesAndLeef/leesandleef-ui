@@ -1,3 +1,4 @@
+import type { CountryCode } from 'libphonenumber-js'
 import type { ComponentProps, ReactNode } from 'react'
 
 interface FieldText {
@@ -9,11 +10,12 @@ interface FieldText {
 
 export interface FieldShellProps extends FieldText {
   errorId: string
+  start?: ReactNode
   end?: ReactNode
   children: ReactNode
 }
 
-export type TextFieldProps = ComponentProps<'input'> & FieldText & { end?: ReactNode }
+export type TextFieldProps = ComponentProps<'input'> & FieldText & { start?: ReactNode; end?: ReactNode }
 
 export type PasswordFieldProps = Omit<TextFieldProps, 'type' | 'end'>
 
@@ -23,3 +25,14 @@ export type CheckFieldProps = Omit<ComponentProps<'input'>, 'type' | 'children'>
 }
 
 export type SelectFieldProps = ComponentProps<'select'> & FieldText & { options: readonly string[] }
+
+export type PhoneFieldProps = Omit<TextFieldProps, 'value' | 'onChange' | 'type' | 'start' | 'end'> & {
+  value: string
+  onChange: (value: string) => void
+  defaultCountry?: CountryCode
+}
+
+export interface PhoneCountryPickerProps {
+  country: CountryCode
+  onSelect: (country: CountryCode) => void
+}

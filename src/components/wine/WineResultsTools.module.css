@@ -3,11 +3,11 @@
   align-items: center;
   gap: 12px;
 }
-.resultsTools select {
+.sort {
   height: 44px;
-  background: transparent;
+  background-color: transparent;
   font-size: 14px;
-  padding: 0 12px;
+  padding-left: 12px;
 }
 .viewToggle {
   display: flex;
