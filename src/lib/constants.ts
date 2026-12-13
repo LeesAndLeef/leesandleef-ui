@@ -57,5 +57,3 @@ export const AUTH_ERROR_MESSAGES: Record<AuthError, string> = {
 }
 
 export const REGIONAL_INDICATOR_OFFSET = 0x1f1e6 - 'A'.charCodeAt(0)
-
-export const PHONE_SIGNIFICANT_CHAR = /[\d+]/

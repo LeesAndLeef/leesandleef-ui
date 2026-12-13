@@ -1,4 +1,4 @@
-import { isPossiblePhoneNumber } from 'libphonenumber-js/max'
+import { isPossiblePhoneNumber } from 'libphonenumber-js'
 import { z } from 'zod'
 
 export const HUMAN_CHECK_LOAD_ERROR =

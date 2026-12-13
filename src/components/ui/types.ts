@@ -1,4 +1,4 @@
-import type { CountryCode } from 'libphonenumber-js/max'
+import type { CountryCode } from 'libphonenumber-js'
 import type { ComponentProps, ReactNode } from 'react'
 import type { PhoneCountry } from '../../lib/types'
 

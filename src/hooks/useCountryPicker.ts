@@ -1,4 +1,4 @@
-import type { CountryCode } from 'libphonenumber-js/max'
+import type { CountryCode } from 'libphonenumber-js'
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { matchesCountry } from '../lib/phone'
 import { popoverPlacement } from '../lib/popover'

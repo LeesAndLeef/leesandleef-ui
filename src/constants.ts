@@ -1,4 +1,4 @@
-import type { CountryCode } from 'libphonenumber-js/max'
+import type { CountryCode } from 'libphonenumber-js'
 import { z } from 'zod'
 import { maxLengthMessage } from './lib/forms'
 import type { Freq, OilSize, WineFilterType } from './types'
