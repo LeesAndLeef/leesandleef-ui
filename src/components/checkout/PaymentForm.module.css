@@ -58,3 +58,12 @@
     transition: none;
   }
 }
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+.actions .payBtn {
+  flex: 1 1 260px;
+}

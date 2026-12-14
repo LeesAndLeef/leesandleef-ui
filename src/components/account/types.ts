@@ -18,3 +18,9 @@ export interface AccountSection {
   id: AccountSectionId
   label: string
 }
+
+export interface OrderAction {
+  label: string
+  onClick: () => void
+  disabled?: boolean
+}

@@ -2,7 +2,7 @@ import { apiPath } from '../../lib/apiPath'
 import { linkCartItem } from '../../lib/links'
 import type { CustomerOrder, OrderLine, PlacedOrder, PlaceOrderInput } from '../../types'
 import { BaseService } from '../BaseService'
-import { API_ENDPOINTS } from '../constants'
+import { API_ENDPOINTS, API_SEGMENTS } from '../constants'
 import { HttpClient } from '../HttpClient'
 import type { IHttpClient } from '../types'
 import type { RawCustomerOrder, RawOrderLine, RawPlacedOrder } from './types'
@@ -38,5 +38,17 @@ export class OrderService extends BaseService<CustomerOrder, RawCustomerOrder> {
 
   async getOrder(id: string, signal?: AbortSignal) {
     return this.toModel(await this.httpClient.get<RawCustomerOrder>(apiPath(API_ENDPOINTS.ORDERS, id), { signal }))
+  }
+
+  async payOrder(id: string): Promise<PlacedOrder> {
+    const url = apiPath(API_ENDPOINTS.ORDERS, id, API_SEGMENTS.PAYMENT)
+    const { order, payment } = await this.httpClient.post<RawPlacedOrder>(url)
+    return { order: this.toModel(order), payment }
+  }
+
+  async cancelOrder(id: string) {
+    return this.toModel(
+      await this.httpClient.post<RawCustomerOrder>(apiPath(API_ENDPOINTS.ORDERS, id, API_SEGMENTS.CANCEL)),
+    )
   }
 }
