@@ -24,7 +24,11 @@ export function CheckoutPaymentForm({
   const { mutate: pay, isPending: paying, error, reset } = useCheckoutPay(order)
 
   useEffect(() => {
-    if (open && stripePromise) order.prepare({ ...input, pay: 'card' })
+    if (!open || !stripePromise) return
+    order.prepare({ ...input, pay: 'card' }, onStart)?.then(
+      (placed) => placed.payment.method === 'none' && onPlaced(placed),
+      () => undefined,
+    )
   })
 
   function placeAndPay(payWith: PayMethod, onFailed?: () => void) {

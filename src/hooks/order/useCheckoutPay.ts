@@ -19,10 +19,7 @@ export function useCheckoutPay(order: PendingOrder) {
       if (error) throw paymentError(error.message)
     }
     const placed = await order.take(input)
-    if (placed.payment.method === 'none') {
-      order.clear()
-      return placed
-    }
+    if (placed.payment.method === 'none') return placed
     if (!stripe || !elements) throw paymentError('Card payments aren’t available right now.')
     const { error } = await stripe.confirmPayment({
       elements,
@@ -31,7 +28,6 @@ export function useCheckoutPay(order: PendingOrder) {
       redirect: 'if_required',
     })
     if (error) throw paymentError(error.message)
-    order.clear()
     const paid = await OrderService.create()
       .getOrder(placed.order.id)
       .catch(() => placed.order)

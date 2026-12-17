@@ -18,15 +18,14 @@ export function usePendingOrder(): PendingOrder {
   }
 
   return {
-    prepare: (input) => {
-      if (pending.current?.key !== orderKey(input)) start(input)
+    prepare: (input, onStart) => {
+      if (pending.current?.key === orderKey(input)) return undefined
+      onStart()
+      return start(input)
     },
     take: (input) => {
       const entry = pending.current
       return entry && entry.key === orderKey(input) && !entry.failed ? entry.placed : start(input)
-    },
-    clear: () => {
-      pending.current = null
     },
   }
 }
