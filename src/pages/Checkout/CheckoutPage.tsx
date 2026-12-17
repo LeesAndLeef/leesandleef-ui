@@ -133,6 +133,7 @@ export default function CheckoutPage() {
               <CheckoutStep n={4} title="Payment" step={step} last preload>
                 <CheckoutPaymentForm
                   input={placeOrderInput(details, ship, address)}
+                  open={step === 4}
                   total={total}
                   needsAge={needsAge}
                   onStart={() => setPlacedCart({ lines, count: totals.count, ageCheck: needsAge })}

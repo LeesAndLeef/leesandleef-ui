@@ -31,6 +31,8 @@ export const API_SEGMENTS = {
   VISITS: 'visits',
   SAVE_FOR_LATER: 'save-for-later',
   MOVE_TO_CART: 'move-to-cart',
+  PAYMENT: 'payment',
+  CANCEL: 'cancel',
 } as const
 
 export const HTTP_STATUS = {

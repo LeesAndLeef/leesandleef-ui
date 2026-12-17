@@ -31,3 +31,5 @@ export const placeOrderInput = (
   ship,
   address: ship === 'pick' ? undefined : { ...address, door: door || undefined },
 })
+
+export const orderKey = (input: PlaceOrderInput) => JSON.stringify({ ...input, pay: undefined })
