@@ -10,6 +10,12 @@ cp .env.example .env   # optional: VITE_API_URL (default /api/v1), VITE_ASSETS_U
 yarn dev               # Vite proxies /api to the API, so the cart and session cookies work
 ```
 
+## Dev container
+
+The repo has a dev container (`.devcontainer/`) with Node 22, Yarn 4.10.3 (from `packageManager`, through Corepack), the GitHub CLI, and the Biome and ESLint extensions. In VS Code, run **Dev Containers: Reopen in Container** with Docker running. The first start installs the packages into a Docker volume, so the container's Linux `node_modules` never mixes with your Mac's.
+
+Inside the container, `yarn dev` serves the storefront on port 5173, forwarded to your machine. Keep the API running on your machine as usual: the container reaches it at `host.docker.internal:3000` (`API_PROXY_TARGET` is set for you).
+
 ## Human check (Cloudflare Turnstile)
 
 Login and signup check that the visitor is a person with [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/), which is free. Cloudflare's box sits above the submit button and checks the visitor as soon as the form opens: most people see "Verifying…" turn into "Success!", and those Cloudflare is unsure about are asked to tick "Verify you are human". The button stays disabled until Cloudflare approves. On submit the form sends Cloudflare's token to the API as `turnstileToken`, then asks the box for a fresh one, since each token works once.

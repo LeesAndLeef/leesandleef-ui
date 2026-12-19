@@ -1,7 +1,9 @@
 version: 2
+
 updates:
   - package-ecosystem: npm
-    directory: /
+    directories:
+      - /
     schedule:
       interval: weekly
       day: monday
@@ -10,12 +12,54 @@ updates:
       prefix: build
       prefix-development: chore
       include: scope
+    cooldown:
+      default-days: 3
+    ignore:
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+      react:
+        patterns:
+          - react
+          - react-dom
+          - "@types/react"
+          - "@types/react-dom"
+      tanstack:
+        patterns:
+          - "@tanstack/*"
+      stripe:
+        patterns:
+          - "@stripe/*"
+      forms:
+        patterns:
+          - react-hook-form
+          - "@hookform/*"
+          - zod
+      vite:
+        patterns:
+          - vite
+          - "@vitejs/*"
+      eslint:
+        patterns:
+          - eslint
+          - "@eslint/*"
+          - "eslint-plugin-*"
+          - typescript-eslint
+          - globals
+
+  - package-ecosystem: devcontainers
+    directories:
+      - /
+    schedule:
+      interval: weekly
+      day: monday
+    commit-message:
+      prefix: chore
+      include: scope
 
   - package-ecosystem: github-actions
-    directory: /
+    directories:
+      - /
     schedule:
       interval: weekly
       day: monday
