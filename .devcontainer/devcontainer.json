@@ -1,0 +1,23 @@
+{
+  "name": "Lees & Leaf UI",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "runArgs": ["--add-host=host.docker.internal:host-gateway"],
+  "mounts": ["source=leesandleef-ui-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
+  "containerEnv": {
+    "API_PROXY_TARGET": "http://host.docker.internal:3000",
+    "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
+  },
+  "postCreateCommand": "sudo chown node node_modules && sudo corepack enable && corepack install && yarn --version | grep -q '^[0-9]' && yarn install",
+  "forwardPorts": [5173],
+  "portsAttributes": {
+    "5173": { "label": "Storefront", "onAutoForward": "openBrowser" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["biomejs.biome", "dbaeumer.vscode-eslint"]
+    }
+  }
+}
