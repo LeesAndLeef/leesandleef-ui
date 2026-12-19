@@ -77,7 +77,6 @@ export const ACCOUNT_SECTIONS: readonly AccountSection[] = [
 
 export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
   pending_payment: 'Awaiting payment',
-  awaiting_transfer: 'Awaiting transfer',
   paid: 'Paid',
   shipped: 'Shipped',
   cancelled: 'Cancelled',
