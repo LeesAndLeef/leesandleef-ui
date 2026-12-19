@@ -464,7 +464,7 @@ export type AccountSectionId = 'details' | 'address' | 'orders'
 
 export type PayMethod = 'card' | 'wallet'
 
-export type OrderStatus = 'pending_payment' | 'awaiting_transfer' | 'paid' | 'shipped' | 'cancelled'
+export type OrderStatus = 'pending_payment' | 'paid' | 'shipped' | 'cancelled'
 
 export interface PlaceOrderInput {
   details: { first: string; last: string; phone?: string; age: boolean; news?: boolean }
