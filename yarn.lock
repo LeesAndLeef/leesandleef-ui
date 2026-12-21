@@ -968,60 +968,77 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tanstack/query-core@npm:5.105.3":
-  version: 5.105.3
-  resolution: "@tanstack/query-core@npm:5.105.3"
-  checksum: 10c0/59593fd0409ac5ebe28569f1a66e642d17206d167266ddb34d2f815f2955fc8a73ca5255578fcc34d7fbdd817e18ddc5dfe33e0c73cad76d28979a1fe5916308
+"@tanstack/query-core@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-core@npm:5.108.8"
+  checksum: 10c0/280b4ba6909adabd6d5d6ac9028ea205e4b8fafe89f63e4b6aea9c46dfcd7da634c366c2e34e1785569e62c0573bc922703b7429ad0de244ee9eefbe3c4bbdae
   languageName: node
   linkType: hard
 
-"@tanstack/query-devtools@npm:5.105.3":
-  version: 5.105.3
-  resolution: "@tanstack/query-devtools@npm:5.105.3"
+"@tanstack/query-devtools@npm:5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/query-devtools@npm:5.108.8"
   dependencies:
     "@kobalte/core": "npm:^0.13.14"
     "@solid-primitives/keyed": "npm:^1.5.3"
     "@solid-primitives/resize-observer": "npm:^2.2.0"
     "@solid-primitives/storage": "npm:^1.3.11"
     "@tanstack/match-sorter-utils": "npm:^9.1.2"
-    "@tanstack/query-core": "npm:5.105.3"
-    clsx: "npm:^2.1.1"
-    goober: "npm:^2.1.19"
-    solid-js: "npm:^1.9.15"
+    "@tanstack/query-core": "npm:5.108.8"
+    "@tanstack/solid-virtual": "npm:^3.13.52"
+    solid-js: "npm:^1.9.20"
     solid-transition-group: "npm:^0.2.3"
     superjson: "npm:^2.2.6"
-  checksum: 10c0/88e3e98a367b045f8c2553dcb6b7c1df1bfd7d9bc9fd351114d9b7c74c9b7b988ad226c22a1b6405afc7d244eed5f9969631d6ad7bf8a2f14f833a987ec3d352
+  checksum: 10c0/95a7334adb954b855e08588bcc057e19a10a02c12dfd2e3a0003472061445992997c13a43bd4f04dbda55062293482d440fd523b5c36b5a2fad781a1f884fd17
   languageName: node
   linkType: hard
 
-"@tanstack/react-query-devtools@npm:^5.105.3":
-  version: 5.105.3
-  resolution: "@tanstack/react-query-devtools@npm:5.105.3"
+"@tanstack/react-query-devtools@npm:^5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query-devtools@npm:5.108.8"
   dependencies:
-    "@tanstack/query-devtools": "npm:5.105.3"
+    "@tanstack/query-devtools": "npm:5.108.8"
   peerDependencies:
-    "@tanstack/react-query": ^5.105.3
+    "@tanstack/react-query": ^5.108.8
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/fc79c070472a01917c0e913ad3544daf2d288a84edf6859799081c006dcec5c764519294c3b3798d106c68ed3d81f3a49b3f6f18340822c872dde92e344f4205
+  checksum: 10c0/ad4939832ef39071ed7af26d901e18c53bfee88cdcab45ec51310d5b3a1a631f276c27e1ec47f22cc69fc11ff669f0411a3400ad59c7cf7741150e0de118cfc9
   languageName: node
   linkType: hard
 
-"@tanstack/react-query@npm:^5.105.3":
-  version: 5.105.3
-  resolution: "@tanstack/react-query@npm:5.105.3"
+"@tanstack/react-query@npm:^5.108.8":
+  version: 5.108.8
+  resolution: "@tanstack/react-query@npm:5.108.8"
   dependencies:
-    "@tanstack/query-core": "npm:5.105.3"
+    "@tanstack/query-core": "npm:5.108.8"
   peerDependencies:
     "@types/react": ^18 || ^19
     react: ^18 || ^19
   peerDependenciesMeta:
     "@types/react":
       optional: true
-  checksum: 10c0/3819177ab4d0820d1b267131f81ba15fc45c082f2c238b6ec23f58012101f52874b514bda068b29a2e483536a9c136a631018367c4c0af9e7a1f08782dc2e310
+  checksum: 10c0/69704117df3265154c732a87cd8be2a97e8d1bff7617cbb3015996cca45bf8d24c4889fa05692e981d3c69db37fb16b2cf91a3fa6fd81edba99d87be5c8e92e9
+  languageName: node
+  linkType: hard
+
+"@tanstack/solid-virtual@npm:^3.13.52":
+  version: 3.14.3
+  resolution: "@tanstack/solid-virtual@npm:3.14.3"
+  dependencies:
+    "@tanstack/virtual-core": "npm:3.22.1"
+  peerDependencies:
+    solid-js: ^1.3.0
+  checksum: 10c0/3afa5c8c1f34d37ceabab46c56116529436e5d0722de1f872a96fb708e41a6372bc6f53f5dc88a17d17baacd8b61756c96aede1a8910cccff942177a8a23d153
+  languageName: node
+  linkType: hard
+
+"@tanstack/virtual-core@npm:3.22.1":
+  version: 3.22.1
+  resolution: "@tanstack/virtual-core@npm:3.22.1"
+  checksum: 10c0/6839455ced53f5ac2f598fbfffea695f050b0ec2903283531ae64e05379a4f7a62209b9c1a27854fd6d372d2ceb919ed08402360104dae74b8be9e33cdf3d7c4
   languageName: node
   linkType: hard
 
@@ -1382,13 +1399,6 @@ __metadata:
   version: 3.0.0
   resolution: "chownr@npm:3.0.0"
   checksum: 10c0/43925b87700f7e3893296c8e9c56cc58f926411cce3a6e5898136daaf08f08b9a8eb76d37d3267e707d0dcc17aed2e2ebdf5848c0c3ce95cf910a919935c1b10
-  languageName: node
-  linkType: hard
-
-"clsx@npm:^2.1.1":
-  version: 2.1.1
-  resolution: "clsx@npm:2.1.1"
-  checksum: 10c0/c4c8eb865f8c82baab07e71bfa8897c73454881c4f99d6bc81585aecd7c441746c1399d08363dc096c550cceaf97bd4ce1e8854e1771e9998d9f94c4fe075839
   languageName: node
   linkType: hard
 
@@ -1872,15 +1882,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"goober@npm:^2.1.19":
-  version: 2.1.19
-  resolution: "goober@npm:2.1.19"
-  peerDependencies:
-    csstype: ^3.0.10
-  checksum: 10c0/f6a01f2e8abfef571ac539f96e650dcde964e7c0bef6c9055a8c8e110624ccd7b51ab90706a806ca570a56141ea689d355fb1cec3ee9209499c249638883990d
-  languageName: node
-  linkType: hard
-
 "gopd@npm:^1.2.0":
   version: 1.2.0
   resolution: "gopd@npm:1.2.0"
@@ -2077,8 +2078,8 @@ __metadata:
     "@hookform/resolvers": "npm:^7.0.6"
     "@stripe/react-stripe-js": "npm:^8.0.0"
     "@stripe/stripe-js": "npm:^10.5.0"
-    "@tanstack/react-query": "npm:^5.105.3"
-    "@tanstack/react-query-devtools": "npm:^5.105.3"
+    "@tanstack/react-query": "npm:^5.108.8"
+    "@tanstack/react-query-devtools": "npm:^5.108.8"
     "@types/node": "npm:^24.19.2"
     "@types/react": "npm:^19.3.0"
     "@types/react-dom": "npm:^19.3.0"
@@ -2697,14 +2698,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"solid-js@npm:^1.9.15":
-  version: 1.9.18
-  resolution: "solid-js@npm:1.9.18"
+"solid-js@npm:^1.9.20":
+  version: 1.9.21
+  resolution: "solid-js@npm:1.9.21"
   dependencies:
     csstype: "npm:^3.1.0"
     seroval: "npm:~1.6.11"
     seroval-plugins: "npm:~1.6.8"
-  checksum: 10c0/f7693829bdbb33f846bb72a8fcb2e6fa6894bbe0ef8152493087d1a193ea3600060df063b23957670fd02ba1fb1cf73bb0a2a810866c1e77ad9119fb2021d3f7
+  checksum: 10c0/edb9d10255540cc0a5b5c65cea7aa01d534de2fb2e6f219dbd1a406deafd528cf47740b8a731bfa854dd46c3c8bdb7400c12247a40c20ee147369caddb7a7386
   languageName: node
   linkType: hard
 
