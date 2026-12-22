@@ -6,7 +6,7 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!dist", "!.yarn", "!.claude"]
+    "includes": ["**", "!dist", "!.yarn", "!.claude", "!secrets"]
   },
   "formatter": {
     "enabled": true,
