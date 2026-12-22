@@ -2,15 +2,10 @@
   "name": "Lees & Leaf UI",
   "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
   "features": {
-    "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers-extra/features/sops:1": {},
-    "ghcr.io/devcontainers-extra/features/age:1": {}
+    "ghcr.io/devcontainers/features/github-cli:1": {}
   },
   "runArgs": ["--add-host=host.docker.internal:host-gateway"],
-  "mounts": [
-    "source=leesandleef-ui-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
-    "source=${localEnv:HOME}/.config/sops/age,target=/home/node/.config/sops/age,type=bind,readonly"
-  ],
+  "mounts": ["source=leesandleef-ui-node-modules,target=${containerWorkspaceFolder}/node_modules,type=volume"],
   "containerEnv": {
     "API_PROXY_TARGET": "http://host.docker.internal:3000",
     "COREPACK_ENABLE_DOWNLOAD_PROMPT": "0"
@@ -22,7 +17,7 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": ["biomejs.biome", "dbaeumer.vscode-eslint", "signageos.signageos-vscode-sops"]
+      "extensions": ["biomejs.biome", "dbaeumer.vscode-eslint"]
     }
   }
 }

@@ -28,7 +28,3 @@ dist-ssr
 .env
 .env.*
 !.env.example
-
-secrets/*
-!secrets/*.enc.*
-secrets/.decrypted~*
