@@ -12,35 +12,9 @@ yarn dev               # Vite proxies /api to the API, so the cart and session c
 
 ## Dev container
 
-The repo has a dev container (`.devcontainer/`) with Node 22, Yarn 4.10.3 (from `packageManager`, through Corepack), the GitHub CLI, SOPS and age, and the Biome, ESLint and SOPS extensions. In VS Code, run **Dev Containers: Reopen in Container** with Docker running. The first start installs the packages into a Docker volume, so the container's Linux `node_modules` never mixes with your Mac's.
+The repo has a dev container (`.devcontainer/`) with Node 22, Yarn 4.10.3 (from `packageManager`, through Corepack), the GitHub CLI, and the Biome and ESLint extensions. In VS Code, run **Dev Containers: Reopen in Container** with Docker running. The first start installs the packages into a Docker volume, so the container's Linux `node_modules` never mixes with your Mac's.
 
 Inside the container, `yarn dev` serves the storefront on port 5173, forwarded to your machine. Keep the API running on your machine as usual: the container reaches it at `host.docker.internal:3000` (`API_PROXY_TARGET` is set for you).
-
-## Secrets (SOPS)
-
-The production `VITE_` values are kept in `secrets/config.prod.enc.json`, encrypted with [SOPS](https://getsops.io) and [age](https://age-encryption.org). `.sops.yaml` lists the age public keys that can read it. Nothing reads this file automatically: Netlify's environment variables are still set by hand.
-
-Create your age key once (`brew install age sops` on a Mac; the dev container has both):
-
-```sh
-mkdir -p ~/.config/sops/age
-age-keygen -pq=false -o ~/.config/sops/age/keys.txt
-chmod 600 ~/.config/sops/age/keys.txt
-export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
-```
-
-Keep `keys.txt` out of the repo and back it up: without it the file can't be decrypted. `age-keygen -y ~/.config/sops/age/keys.txt` prints its public key. The dev container mounts `~/.config/sops/age` read-only where SOPS looks for it, so create the key before building the container: Docker won't start it while that folder is missing.
-
-With the [SOPS extension](https://marketplace.visualstudio.com/items?itemName=signageos.signageos-vscode-sops), opening `secrets/config.prod.enc.json` in VS Code shows the decrypted values and encrypts them again on save. Leave its `sops.defaults.ageKeyFile` setting empty so it uses the mounted key. From a terminal:
-
-```sh
-sops edit secrets/config.prod.enc.json
-sops decrypt --output-type dotenv secrets/config.prod.enc.json > .env.production
-```
-
-`sops edit` opens the decrypted values in your editor and encrypts them again on save. `.env.production` is gitignored, and `vite build` reads it. To give someone else access, add their public key to `.sops.yaml` and run `sops updatekeys secrets/config.prod.enc.json`.
-
-Only the key owner decides who can encrypt, decrypt or change these files. SOPS can't enforce that by itself, since anyone with the public key can encrypt a new file and anyone who can decrypt can add recipients, so `.github/CODEOWNERS` makes @sonitiia the code owner of the whole repo, `.sops.yaml` and `secrets/` included. The `main` ruleset requires an approving review from a code owner on every pull request; repository admins can bypass it, but only by merging a pull request, never by pushing to `main`.
 
 ## Human check (Cloudflare Turnstile)
 

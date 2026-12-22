@@ -1,3 +1,0 @@
-creation_rules:
-  - path_regex: secrets/.*\.enc\.json$
-    age: age169h7l4c9kh90e68qctgrwrr4xpqx2nqm7wuzjfvxtscg93xxtctsht739d
