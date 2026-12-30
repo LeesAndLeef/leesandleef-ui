@@ -1,10 +1,11 @@
 import { type Appearance, loadStripe } from '@stripe/stripe-js'
-import { STRIPE_MIN_AMOUNT_CENTS, STRIPE_PUBLISHABLE_KEY } from '../constants'
+import { STRIPE_MIN_AMOUNT_CENTS } from '../constants'
 import { ApiError } from '../services/ApiError'
 import { HTTP_STATUS } from '../services/constants'
+import { settings } from '../settings'
 import type { PayMethod } from '../types'
 
-export const stripePromise = STRIPE_PUBLISHABLE_KEY ? loadStripe(STRIPE_PUBLISHABLE_KEY) : null
+export const stripePromise = settings.stripePublishableKey ? loadStripe(settings.stripePublishableKey) : null
 
 export const paymentError = (message = 'Your payment didn’t go through. Please try again.') =>
   new ApiError(message, HTTP_STATUS.PAYMENT_FAILED)

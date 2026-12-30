@@ -1,7 +1,7 @@
-import { ASSETS_BASE_URL } from '../constants'
+import { settings } from '../settings'
 import type { Article, Grower, RawOil } from '../types'
 
-export const assetUrl = (path: string) => `${ASSETS_BASE_URL}${path}`
+export const assetUrl = (path: string) => `${settings.assetsUrl}${path}`
 
 export const withGrowerAssets = (grower: Grower): Grower => ({
   ...grower,

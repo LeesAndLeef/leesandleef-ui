@@ -570,4 +570,11 @@ export interface OilList {
 
 export type SaveState = 'dirty' | 'saved' | 'clean'
 
+export type AppConfig = {
+  apiUrl: string
+  assetsUrl: string
+  stripePublishableKey: string
+  turnstileSiteKey: string
+}
+
 export type AddressValues = z.infer<typeof ADDRESS_SCHEMA>

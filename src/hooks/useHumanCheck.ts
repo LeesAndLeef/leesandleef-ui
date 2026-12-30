@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { TURNSTILE_SITE_KEY } from '../constants'
 import { loadTurnstile, renderTurnstile } from '../lib/turnstile'
+import { settings } from '../settings'
 
 export function useHumanCheck() {
   const container = useRef<HTMLDivElement>(null)
@@ -11,13 +11,13 @@ export function useHumanCheck() {
 
   useEffect(() => {
     const element = container.current
-    if (!TURNSTILE_SITE_KEY || !element) return
+    if (!settings.turnstileSiteKey || !element) return
     let unmounted = false
     let renderedId: string | null = null
     loadTurnstile()
       .then((turnstile) => {
         if (unmounted) return
-        renderedId = renderTurnstile(turnstile, element, TURNSTILE_SITE_KEY, setToken)
+        renderedId = renderTurnstile(turnstile, element, settings.turnstileSiteKey, setToken)
         widgetId.current = renderedId
       })
       .catch(() => {
@@ -42,5 +42,5 @@ export function useHumanCheck() {
     setAttempt((count) => count + 1)
   }
 
-  return { container, passed: !TURNSTILE_SITE_KEY || token !== null, failed, retry, takeToken }
+  return { container, passed: !settings.turnstileSiteKey || token !== null, failed, retry, takeToken }
 }

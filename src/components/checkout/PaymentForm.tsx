@@ -66,7 +66,9 @@ export function PaymentForm({
                   />
                 ) : (
                   !stripePromise && (
-                    <p className={styles.unavailable}>Stripe isn’t set up: VITE_STRIPE_PUBLISHABLE_KEY is empty.</p>
+                    <p className={styles.unavailable}>
+                      Stripe isn’t set up: stripePublishableKey is empty in the config.
+                    </p>
                   )
                 )}
               </div>

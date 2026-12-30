@@ -1,6 +1,7 @@
+import { settings } from '../../settings'
 import type { Account, AuthProviders, LoginInput, SignupInput } from '../../types'
 import { BaseService } from '../BaseService'
-import { API_BASE_URL, API_ENDPOINTS } from '../constants'
+import { API_ENDPOINTS } from '../constants'
 import { HttpClient } from '../HttpClient'
 import type { IHttpClient } from '../types'
 
@@ -38,7 +39,7 @@ export class AuthService extends BaseService<Account> {
   }
 
   googleSignInUrl(returnTo: string) {
-    return `${API_BASE_URL}${API_ENDPOINTS.AUTH_GOOGLE}?${new URLSearchParams({ returnTo })}`
+    return `${settings.apiUrl}${API_ENDPOINTS.AUTH_GOOGLE}?${new URLSearchParams({ returnTo })}`
   }
 
   async logout() {
