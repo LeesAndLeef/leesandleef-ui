@@ -7,3 +7,8 @@
   to = "https://leesandleef-api.onrender.com/api/:splat"
   status = 200
   force = true
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
