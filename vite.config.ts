@@ -23,6 +23,7 @@ export default defineConfig(() => {
     plugins: [react()],
     define: { __APP_CONFIG__: JSON.stringify({ apiUrl, assetsUrl, stripePublishableKey, turnstileSiteKey }) },
     server: {
+      host: '127.0.0.1',
       allowedHosts: config.devAllowedHosts ?? [],
       proxy: { '/api': apiProxyTarget, '/assets': apiProxyTarget },
     },
