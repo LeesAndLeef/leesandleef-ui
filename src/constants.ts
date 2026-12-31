@@ -1,7 +1,14 @@
 import type { CountryCode } from 'libphonenumber-js'
 import { z } from 'zod'
 import { maxLengthMessage } from './lib/forms'
-import type { Freq, OilSize, WineFilterType } from './types'
+import type { AppConfig, Freq, OilSize, WineFilterType } from './types'
+
+export const DEFAULT_SETTINGS: AppConfig = {
+  apiUrl: '/api/v1',
+  assetsUrl: '',
+  stripePublishableKey: '',
+  turnstileSiteKey: '',
+}
 
 export const DEFAULT_CURRENCY = 'EUR'
 export const DEFAULT_LOCALE = 'en-IE'
@@ -24,12 +31,6 @@ export const OIL_SIZES = [
 export const DEFAULT_OIL_SIZE: OilSize = '500'
 
 export const FREQ_LABEL: Record<Freq, string> = { season: 'per season', month: 'per month' }
-
-export const ASSETS_BASE_URL = import.meta.env.VITE_ASSETS_URL ?? ''
-
-export const STRIPE_PUBLISHABLE_KEY = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY ?? ''
-
-export const TURNSTILE_SITE_KEY = import.meta.env.VITE_TURNSTILE_SITE_KEY ?? ''
 
 export const STRIPE_MIN_AMOUNT_CENTS = 50
 

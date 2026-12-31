@@ -1,6 +1,6 @@
 import axios, { type AxiosInstance } from 'axios'
+import { settings } from '../settings'
 import { ApiError } from './ApiError'
-import { API_BASE_URL } from './constants'
 import type { IHttpClient, RequestConfig } from './types'
 
 export class HttpClient implements IHttpClient {
@@ -14,7 +14,7 @@ export class HttpClient implements IHttpClient {
 
   static create() {
     if (!HttpClient.instance) {
-      HttpClient.instance = new HttpClient(axios.create({ baseURL: API_BASE_URL, withCredentials: true }))
+      HttpClient.instance = new HttpClient(axios.create({ baseURL: settings.apiUrl, withCredentials: true }))
     }
     return HttpClient.instance
   }

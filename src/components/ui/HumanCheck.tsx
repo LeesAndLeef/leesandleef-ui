@@ -1,5 +1,5 @@
 import type { Ref } from 'react'
-import { TURNSTILE_SITE_KEY } from '../../constants'
+import { settings } from '../../settings'
 import { HUMAN_CHECK_LOAD_ERROR } from './constants'
 import { FormError } from './FormError'
 import styles from './HumanCheck.module.css'
@@ -13,7 +13,7 @@ export function HumanCheck({
   failed: boolean
   onRetry: () => void
 }) {
-  if (!TURNSTILE_SITE_KEY) return null
+  if (!settings.turnstileSiteKey) return null
 
   return (
     <div className={styles.root}>

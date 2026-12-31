@@ -6,15 +6,71 @@ It talks to the [Lees & Leaf API](../leesandleef-api), which serves the catalog,
 
 ```sh
 yarn
-cp .env.example .env   # optional: VITE_API_URL (default /api/v1), VITE_ASSETS_URL (API origin for pictures in production) and API_PROXY_TARGET (default http://localhost:3000)
-yarn dev               # Vite proxies /api to the API, so the cart and session cookies work
+yarn dev   # reads secrets/config.json (see Config); Vite proxies /api to the API, so the cart and session cookies work
 ```
 
 ## Dev container
 
-The repo has a dev container (`.devcontainer/`) with Node 22, Yarn 4.10.3 (from `packageManager`, through Corepack), the GitHub CLI, and the Biome and ESLint extensions. In VS Code, run **Dev Containers: Reopen in Container** with Docker running. The first start installs the packages into a Docker volume, so the container's Linux `node_modules` never mixes with your Mac's.
+The repo has a dev container (`.devcontainer/`) with Node 22, Yarn 4.10.3 (from `packageManager`, through Corepack), the GitHub CLI, SOPS and age, and the Biome, ESLint and SOPS extensions. In VS Code, run **Dev Containers: Reopen in Container** with Docker running. The first start installs the packages into a Docker volume, so the container's Linux `node_modules` never mixes with your Mac's.
 
-Inside the container, `yarn dev` serves the storefront on port 5173, forwarded to your machine. Keep the API running on your machine as usual: the container reaches it at `host.docker.internal:3000` (`API_PROXY_TARGET` is set for you).
+Inside the container, `yarn dev` serves the storefront on port 5173, forwarded to your machine. Keep the API running on your machine as usual: the container reaches it at `host.docker.internal:3000`, which the development config's `apiProxyTarget` points at.
+
+## Config
+
+There are no `.env` files. Settings live in JSON files in `secrets/`:
+
+| File                                  | What it is                                        | In git                    |
+| ------------------------------------- | ------------------------------------------------- | ------------------------- |
+| `secrets/config.development.enc.json` | development values, encrypted with SOPS and age   | yes                       |
+| `secrets/config.production.enc.json`  | production values, encrypted with SOPS and age    | yes                       |
+| `secrets/config.json`                 | the decrypted values: the only file the app reads | no, local to each machine |
+
+`vite.config.ts` reads `secrets/config.json` in every mode (`yarn dev` and `yarn build`) if it exists. It keeps `apiProxyTarget` and `devAllowedHosts` for the dev server and passes only `apiUrl`, `assetsUrl`, `stripePublishableKey` and `turnstileSiteKey` to the app, by name, where code reads them from `settings` in `src/settings.ts`. Nothing comes from environment variables. A missing key, or a missing `config.json`, falls back to the defaults below.
+
+### Your age key
+
+[SOPS](https://getsops.io) encrypts the files for the [age](https://age-encryption.org) public keys listed in `.sops.yaml`. Create your key once (`brew install age sops` on a Mac; the dev container has both):
+
+```sh
+mkdir -p ~/.config/sops/age
+age-keygen -pq=false -o ~/.config/sops/age/keys.txt
+chmod 600 ~/.config/sops/age/keys.txt
+export SOPS_AGE_KEY_FILE="$HOME/.config/sops/age/keys.txt"
+```
+
+Keep `keys.txt` out of the repo and back it up: without it the files can't be decrypted. `age-keygen -y ~/.config/sops/age/keys.txt` prints its public key. The dev container mounts `~/.config/sops/age` read-only where SOPS looks for it, so create the key before building the container: Docker won't start it while that folder is missing. On its first start the dev container decrypts the development file into `secrets/config.json` if there isn't one yet.
+
+To give someone else access, add their public key to `.sops.yaml` and run `sops updatekeys` on each file. The production file has its own rule, so a deploy key can read production only.
+
+### Editing
+
+Change a value in the encrypted file, then decrypt it into `secrets/config.json` again and restart `yarn dev`:
+
+```sh
+EDITOR="code --wait" sops edit secrets/config.development.enc.json
+sops decrypt --output-type json --output secrets/config.json secrets/config.development.enc.json
+```
+
+The [SOPS extension](https://marketplace.visualstudio.com/items?itemName=signageos.signageos-vscode-sops) also opens the encrypted files decrypted and encrypts them again on save; leave its `sops.defaults.ageKeyFile` setting empty so it uses the mounted key. Use `--output`, not `>`: `>` leaves an empty file behind when decryption fails.
+
+### Settings
+
+| Key                    | What it is                                                                                                          | Default                 |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| `apiUrl`               | API base path the client calls                                                                                      | `/api/v1`               |
+| `assetsUrl`            | prefix for `/assets` image paths; the API origin in production                                                      | empty (proxied by Vite) |
+| `stripePublishableKey` | Stripe publishable key (`pk_test_…`), from the same Stripe sandbox as the API; required for card payments           | none                    |
+| `turnstileSiteKey`     | Cloudflare Turnstile site key for the human check on login and signup                                               | none: no check          |
+| `apiProxyTarget`       | development only: where Vite proxies `/api` and `/assets` (`http://host.docker.internal:3000` in the dev container) | `http://localhost:3000` |
+| `devAllowedHosts`      | development only: extra hosts the dev server answers, such as `.trycloudflare.com` for a tunnel                     | none                    |
+
+The first four end up in the public JavaScript, so never put a secret key here. Stripe's secret and webhook keys and Turnstile's secret key belong to the API.
+
+### CI and production
+
+CI uses no age key and decrypts nothing: without `secrets/config.json` its build uses the defaults. A local `yarn build` uses your own `secrets/config.json`.
+
+Netlify builds with `./scripts/netlify-build.sh` and publishes `dist` (both set in `netlify.toml`). The script downloads `sops` 3.13.3, stops if its SHA-256 doesn't match, decrypts the production file into `secrets/config.json` with the age private key in Netlify's secret `SOPS_AGE_KEY` variable, and runs `yarn build`. That key is Netlify's own, not Render's, and is listed only in the production rule of `.sops.yaml`. Dependabot doesn't update the pinned `sops` version; bump it and its checksum by hand.
 
 ## Human check (Cloudflare Turnstile)
 
@@ -26,20 +82,20 @@ To turn it on, create a widget in the Cloudflare dashboard (Turnstile → Add wi
 
 | Key        | Where                                                         |
 | ---------- | ------------------------------------------------------------- |
-| Site key   | this app's `.env` as `VITE_TURNSTILE_SITE_KEY` (public)       |
+| Site key   | this app's config as `turnstileSiteKey` (public)              |
 | Secret key | the API's `.env` as `TURNSTILE_SECRET_KEY`, never in this app |
 
-Without `VITE_TURNSTILE_SITE_KEY` there is no check and the forms work as before.
+Without `turnstileSiteKey` there is no check and the forms work as before.
 
-To try each outcome, swap in one of Cloudflare's test keys, keeping the site key and the secret key a matching pair: the test site keys produce a dummy token that only the test secret keys accept, so a test site key with your real secret gets a 403 on every login. Vite restarts when `.env` changes; restart the API after changing its `.env`.
+To try each outcome, swap in one of Cloudflare's test keys, keeping the site key and the secret key a matching pair: the test site keys produce a dummy token that only the test secret keys accept, so a test site key with your real secret gets a 403 on every login. Restart `yarn dev` after editing the config; restart the API after changing its `.env`.
 
-| `VITE_TURNSTILE_SITE_KEY` (here) | `TURNSTILE_SECRET_KEY` (API)          | What happens                                                                     |
-| -------------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
-| `1x00000000000000000000AA`       | `1x0000000000000000000000000000000AA` | "Success!" and the button turns on: login works                                  |
-| `3x00000000000000000000FF`       | `1x0000000000000000000000000000000AA` | the button turns on once you tick "Verify you are human"                         |
-| `2x00000000000000000000AB`       | any                                   | "Verification failed": the button stays off                                      |
-| `1x00000000000000000000AA`       | `2x0000000000000000000000000000000AA` | "Success!", but the API refuses the token: "We couldn't confirm you're a person" |
-| `1x00000000000000000000AA`       | `3x0000000000000000000000000000000AA` | the API reports the token as already used, with the same message                 |
+| `turnstileSiteKey` (here)  | `TURNSTILE_SECRET_KEY` (API)          | What happens                                                                     |
+| -------------------------- | ------------------------------------- | -------------------------------------------------------------------------------- |
+| `1x00000000000000000000AA` | `1x0000000000000000000000000000000AA` | "Success!" and the button turns on: login works                                  |
+| `3x00000000000000000000FF` | `1x0000000000000000000000000000000AA` | the button turns on once you tick "Verify you are human"                         |
+| `2x00000000000000000000AB` | any                                   | "Verification failed": the button stays off                                      |
+| `1x00000000000000000000AA` | `2x0000000000000000000000000000000AA` | "Success!", but the API refuses the token: "We couldn't confirm you're a person" |
+| `1x00000000000000000000AA` | `3x0000000000000000000000000000000AA` | the API reports the token as already used, with the same message                 |
 
 Never deploy the test keys: they let everyone through.
 
@@ -74,6 +130,6 @@ With a real key you can see it work in DevTools → Network: logging in calls `c
 - `src/pages/` — one folder per route page. Each page holds its own code (route lookup, redirects, page state and layout) and composes sections from `src/components/<concern>/`; its own stylesheet, if any, sits next to it. There are no `*View` wrappers
 - `src/state/` — client-only UI state in Zustand stores: `useCartNotice` (the added-to-cart toast), `useReturnTo` (where to go after logging in). The cart itself is on the API, which prices it: −10% on 6+ wines, promo `HARVEST10`, free EU delivery from €120, Club plans ship free
 
-Checkout needs an account and places real orders on the API. Payment is Stripe's Payment Element: `CheckoutPayments` provides it, and `usePendingOrder()` places the order with `usePlaceOrder()` as soon as the payment step opens, and on Pay now `useCheckoutPay()` confirms the payment with the `clientSecret` the API returned, reusing that order if the customer tries again. Set `VITE_STRIPE_PUBLISHABLE_KEY` in `.env` to take card payments; without Stripe keys the development API marks card orders paid at once.
+Checkout needs an account and places real orders on the API. Payment is Stripe's Payment Element: `CheckoutPayments` provides it, and `usePendingOrder()` places the order with `usePlaceOrder()` as soon as the payment step opens, and on Pay now `useCheckoutPay()` confirms the payment with the `clientSecret` the API returned, reusing that order if the customer tries again. Set `stripePublishableKey` in the config to take card payments; without Stripe keys the development API marks card orders paid at once.
 
 Pictures are illustrations drawn in code (`src/components/illustrations/Scene.tsx`, one file per part in `src/components/illustrations/scene/`), seeded by each caption so they stay the same between visits. To use real photography, swap a `<Scene>` for an `<img>` in the same container.

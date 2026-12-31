@@ -1,14 +1,5 @@
-interface ImportMetaEnv {
-  readonly VITE_API_URL?: string
-  readonly VITE_ASSETS_URL?: string
-  readonly VITE_STRIPE_PUBLISHABLE_KEY?: string
-  readonly VITE_TURNSTILE_SITE_KEY?: string
-}
+declare const __APP_CONFIG__: Partial<import('./types').AppConfig>
 
 interface Window {
   turnstile?: import('./lib/types').Turnstile
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv
 }
